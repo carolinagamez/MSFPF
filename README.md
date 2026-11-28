@@ -1143,11 +1143,7 @@ flowchart TB
     C --> D
     D --> E
 
-    style A fill:#e8f0fa,stroke:#4775a8,color:#173354
-    style B fill:#e7f2ed,stroke:#508a70,color:#173b2b
-    style C fill:#f0ebfa,stroke:#8269aa,color:#392457
-    style D fill:#faedf2,stroke:#b76c8a,color:#60273e
-    style E fill:#f8f1e5,stroke:#b69a61,color:#55401c
+  
 ```
 
 **Figura 2.** Diagrama general del procedimiento de modelado, simulación, control y documentación del sistema respiratorio.
