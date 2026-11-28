@@ -1,0 +1,42 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  Proyecto final — Modelado y control del sistema
+  respiratorio: EPOC por bronquitis crónica
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: 'Carolina '
+    family-names: Gamez
+    email: L23212193@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+  - given-names: Nicole
+    family-names: Arredondo
+    email: L23212179@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+  - email: L23212231@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+    given-names: Judith
+    family-names: Soriano
+repository-code: 'https://github.com/carolinagamez/MSFPF'
+keywords:
+  - sistema respiratorio
+  - EPOC
+  - bronquitis crónica
+  - mecánica respiratoria
+  - analogía eléctrica
+  - circuito RLC
+  - modelo de tercer orden
+  - controlador PID
+  - MATLAB
+  - Simulink
+  - Simscape Electrical
+  - Python
+  - simulación in silico
+license: BSD-2-Clause
+version: '1.0'
+date-released: '2026-11-27'
