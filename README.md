@@ -1099,60 +1099,47 @@ El proyecto constituye una representación académica simplificada de la mecáni
 
 ---
 
+
 <a id="flujo"></a>
 ## Flujo de trabajo
 
-El proyecto se desarrolló mediante cinco etapas que integran la interpretación fisiológica, la formulación matemática, la simulación computacional, el diseño del controlador y la documentación de resultados.
+El proyecto se desarrolló mediante cinco etapas que integran la interpretación fisiológica, el modelado matemático, la simulación computacional, el diseño del controlador y la documentación de resultados.
 
 ```mermaid
-flowchart TB
-    subgraph A["ETAPA 1 — FUNDAMENTO FISIOLÓGICO"]
-        direction LR
-        A1["Sistema respiratorio"] --> A2["EPOC por bronquitis crónica"]
-        A2 --> A3["Analogía eléctrica RLC"]
-    end
+flowchart TD
+    A["Sistema respiratorio y EPOC por bronquitis crónica"]
+    B["Analogía eléctrica RLC"]
+    C["Parámetros del control y del caso"]
+    D["Leyes de Kirchhoff"]
+    E["Ecuaciones integro-diferenciales"]
+    F["Funciones de transferencia"]
+    G["Polos, estabilidad y error estacionario"]
+    H["Simulación en MATLAB y Simulink"]
+    I["Circuito en Simscape Electrical"]
+    J["Reproducción en Python"]
+    K["Comparación de respuestas"]
+    L["Diseño y sintonización PID"]
+    M["Simulación en lazo cerrado"]
+    N["Verificación cruzada"]
+    O["Análisis matemático, bitácora y ensayo gráfico"]
+    P["Documentación final en GitHub"]
 
-    subgraph B["ETAPA 2 — MODELADO MATEMÁTICO"]
-        direction LR
-        B1["Leyes de Kirchhoff"] --> B2["Ecuaciones diferenciales"]
-        B2 --> B3["Funciones de transferencia"]
-        B3 --> B4["Polos y estabilidad"]
-    end
-
-    subgraph C["ETAPA 3 — SIMULACIÓN COMPUTACIONAL"]
-        direction LR
-        C1["MATLAB / Simulink"] --> C2["Control y caso"]
-        C3["Simscape Electrical"] --> C2
-        C4["Python"] --> C2
-    end
-
-    subgraph D["ETAPA 4 — DISEÑO DE CONTROL"]
-        direction LR
-        D1["Retroalimentación negativa"] --> D2["Sintonización PID"]
-        D2 --> D3["Respuesta en lazo cerrado"]
-    end
-
-    subgraph E["ETAPA 5 — VERIFICACIÓN Y DOCUMENTACIÓN"]
-        direction LR
-        E1["Comparación de resultados"] --> E2["Análisis matemático y bitácora"]
-        E2 --> E3["Ensayo gráfico y README"]
-    end
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-
-  
+    A --> B --> C --> D --> E --> F --> G
+    G --> H
+    G --> I
+    G --> J
+    H --> K
+    I --> K
+    J --> K
+    K --> L --> M --> N --> O --> P
 ```
 
-**Figura 2.** Diagrama general del procedimiento de modelado, simulación, control y documentación del sistema respiratorio.
-
-El flujo de trabajo permite relacionar los fundamentos fisiológicos con las representaciones matemáticas y computacionales. La comparación entre las condiciones control y caso constituye la base para evaluar la estrategia de control y verificar la consistencia de los resultados.
+El flujo de trabajo representa la secuencia de modelado y análisis del sistema respiratorio, desde la interpretación fisiológica hasta la verificación de los resultados y la documentación del proyecto.
 
 [Volver al contenido](#contenido)
 
 ---
+
 
 <a id="actividades"></a>
 ## Actividades del estudiante
