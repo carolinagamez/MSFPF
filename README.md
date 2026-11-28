@@ -16,11 +16,18 @@ Se integran el análisis fisiológico, la formulación matemática, el modelado 
 
 ### Integrantes
 
-| Estudiante | Número de control | Correo institucional |
-|---|---|---|
-| Nicole Arredondo Arévalo | 23212179 | l23212179@tectijuana.edu.mx |
-| Carolina Gamez Flores | 23212193 | l23212193@tectijuana.edu.mx |
-| Judith Valeria Soriano Angeles | 23212231 | l23212231@tectijuana.edu.mx |
+**Nicole Arredondo Arévalo**  
+Número de control: 23212179  
+Correo institucional: l23212179@tectijuana.edu.mx
+
+**Carolina Gamez Flores**  
+Número de control: 23212193  
+Correo institucional: l23212193@tectijuana.edu.mx
+
+**Judith Valeria Soriano Angeles**  
+Número de control: 23212231  
+Correo institucional: l23212231@tectijuana.edu.mx
+
 
 **Repositorio de la asignatura:** https://github.com/DrPaulValle/MSF-IBF1020  
 **Sede:** Blvd. Alberto Limón Padilla s/n, Tijuana, C. P. 22454, B. C., México.
