@@ -1328,7 +1328,7 @@ Los parámetros eléctricos y las funciones de transferencia de ambas condicione
 | Investigación fisiológica | Descripción del sistema respiratorio y EPOC por bronquitis crónica |
 | Analogía eléctrica | Correspondencia entre las variables fisiológicas y los componentes del circuito |
 | Circuito equivalente | Modelo RLC de tercer orden |
-| Análisis matemático | `analisismath.pdf` |
+| Análisis matemático | `Análisis.pdf` |
 | Bitácora | `Proyecto 00 Bitacora.pdf` |
 | Ensayo gráfico | `Ensayo grafico.pdf` |
 | Funciones de transferencia | Modelos del control y del caso |
