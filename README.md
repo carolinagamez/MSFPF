@@ -1,24 +1,23 @@
 
 # Proyecto final — Modelado y control del sistema respiratorio: EPOC por bronquitis crónica
 
-Repositorio académico correspondiente al **proyecto final de la asignatura Modelado de Sistemas Fisiológicos**, del programa de Ingeniería Biomédica del Tecnológico Nacional de México / Instituto Tecnológico de Tijuana.
+Repositorio académico de la asignatura **Modelado de Sistemas Fisiológicos**, correspondiente al programa de **Ingeniería Biomédica** del Tecnológico Nacional de México / Instituto Tecnológico de Tijuana.
 
-El proyecto desarrolla una representación eléctrica del **sistema respiratorio**, comparando una condición fisiológica de referencia (**control**) con una condición patológica asociada con la **enfermedad pulmonar obstructiva crónica (EPOC) por bronquitis crónica (caso)**.
+El proyecto integra la interpretación fisiológica, el modelado matemático, la construcción de circuitos eléctricos equivalentes, el análisis temporal y de estabilidad, la simulación computacional y el diseño de un controlador PID.
 
-Se integran el análisis fisiológico, la formulación matemática, el modelado mediante circuitos eléctricos equivalentes, el análisis de estabilidad, la simulación computacional y el diseño de un controlador PID para evaluar las diferencias dinámicas entre ambas condiciones.
+El sistema de estudio corresponde a la **mecánica respiratoria**, representada mediante un modelo eléctrico de tercer orden que permite comparar una condición fisiológica de referencia (**control**) con una condición asociada con **enfermedad pulmonar obstructiva crónica (EPOC) por bronquitis crónica (caso)**.
 
 **Docente:** Dr. Paul Antonio Valle Trujillo  
 **Correo:** paul.valle@tectijuana.edu.mx  
 **Departamento:** Ingeniería Eléctrica y Electrónica  
 **Institución:** Tecnológico Nacional de México / Instituto Tecnológico de Tijuana  
 **Asignatura:** Modelado de Sistemas Fisiológicos  
-**Programa:** Ingeniería Biomédica
+**Programa:** Ingeniería Biomédica  
 
-### Integrantes
+**Estudiantes:**  
 Nicole Arredondo Arévalo · 23212179 · l23212179@tectijuana.edu.mx  
 Carolina Gamez Flores · 23212193 · l23212193@tectijuana.edu.mx  
 Judith Valeria Soriano Angeles · 23212231 · l23212231@tectijuana.edu.mx
-
 
 **Repositorio de la asignatura:** https://github.com/DrPaulValle/MSF-IBF1020  
 **Sede:** Blvd. Alberto Limón Padilla s/n, Tijuana, C. P. 22454, B. C., México.
@@ -38,7 +37,7 @@ Judith Valeria Soriano Angeles · 23212231 · l23212231@tectijuana.edu.mx
 8. [Implementación en MATLAB, Simulink y Simscape](#matlab)
 9. [Control en lazo cerrado y sintonización PID](#pid)
 10. [Reproducción en Python](#python)
-11. [Controlador analógico y laboratorio](#laboratorio)
+11. [Implementación eléctrica y verificación del modelo](#laboratorio)
 12. [Resultados y verificación cruzada](#resultados)
 13. [Flujo de trabajo](#flujo)
 14. [Actividades del estudiante](#actividades)
@@ -52,17 +51,19 @@ Judith Valeria Soriano Angeles · 23212231 · l23212231@tectijuana.edu.mx
 <a id="resumen"></a>
 ## Resumen
 
-El proyecto tiene como propósito **modelar, analizar y controlar el comportamiento dinámico del sistema respiratorio**, mediante una analogía eléctrica que representa propiedades fundamentales de la mecánica ventilatoria. Se estudia la respuesta de un individuo sano (**control**) y de un individuo con **EPOC asociada con bronquitis crónica (caso)**, considerando el incremento de la resistencia al flujo aéreo y las modificaciones en la dinámica respiratoria.
+El proyecto tiene como propósito **modelar, analizar y controlar el comportamiento dinámico del sistema respiratorio** mediante una analogía eléctrica de tercer orden. El modelo representa de manera simplificada la resistencia de las vías aéreas, la distensibilidad pulmonar y la inertancia del flujo respiratorio utilizando dos resistencias $R_1$ y $R_2$, dos capacitancias $C_1$ y $C_2$, y una inductancia $L$.
 
-El modelo utiliza un circuito eléctrico equivalente formado por una inductancia $L$, dos resistencias $R_1$ y $R_2$, y dos capacitancias $C_1$ y $C_2$. Estos componentes representan, respectivamente, la inertancia respiratoria, la resistencia de las vías aéreas y la distensibilidad de dos compartimentos pulmonares. A partir de las leyes de Kirchhoff se formulan las ecuaciones integro-diferenciales y se obtiene una **función de transferencia de tercer orden** para analizar los polos, la estabilidad y la respuesta temporal del sistema.
+Se comparan dos condiciones: un **individuo de referencia (control)** y un **caso simulado de EPOC por bronquitis crónica**, representado mediante el incremento de las resistencias y de la inductancia del circuito. A partir de las leyes de Kirchhoff se formulan las ecuaciones integro-diferenciales, se obtiene la función de transferencia mediante la transformada de Laplace y se analizan los polos, la estabilidad y el error en estado estacionario de ambas condiciones.
 
-La comparación se realiza mediante una entrada de **pulso rectangular**, aplicada entre $t=1\ \mathrm{s}$ y $t=2\ \mathrm{s}$, con amplitud unitaria. Se implementan las funciones de transferencia del control y del caso en MATLAB/Simulink y Python, y se incorpora un **controlador PID con retroalimentación negativa** para modificar la respuesta del sistema alterado.
+Para evaluar las respuestas se aplica un **pulso rectangular unitario de un segundo de duración**, entre $t=1\ \mathrm{s}$ y $t=2\ \mathrm{s}$. Los modelos se implementan mediante MATLAB/Simulink y Simscape Electrical, mientras que sus funciones de transferencia se reproducen en Python para realizar una verificación computacional cruzada.
 
-El trabajo integra el análisis matemático, la construcción de modelos en Simulink y Simscape Electrical, la sintonización del controlador mediante PID Tuner, las simulaciones computacionales y la comparación de los resultados. Asimismo, se documenta el desarrollo mediante una **bitácora de proyecto**, un **ensayo gráfico**, un diagrama fisiológico elaborado en BioRender y las evidencias correspondientes a las implementaciones realizadas.
+Posteriormente, se incorpora un **controlador PID con retroalimentación negativa**, sintonizado mediante PID Tuner de Simulink, con la finalidad de mejorar la rapidez de respuesta del caso. Se comparan las señales de entrada, control, caso y sistema controlado, evaluando las diferencias en amplitud, comportamiento transitorio y recuperación posterior al estímulo.
 
-El modelo constituye una aproximación fenomenológica de la mecánica respiratoria. Los parámetros eléctricos se seleccionan con fines académicos para reproducir diferencias dinámicas entre ambas condiciones y no representan mediciones fisiológicas obtenidas directamente de pacientes.
+El proyecto integra el **análisis matemático**, la **bitácora de desarrollo**, el **ensayo gráfico**, el cuaderno computacional de MATLAB, el código de Python, los resultados de simulación y la representación fisiológica elaborada mediante BioRender. Estos elementos documentan el procedimiento de modelado y permiten relacionar las propiedades dinámicas del circuito con una interpretación simplificada de la mecánica respiratoria.
 
-**Palabras clave:** sistema respiratorio; EPOC; bronquitis crónica; mecánica ventilatoria; circuito RLC; modelado fisiológico; función de transferencia; controlador PID; MATLAB; Simulink; Simscape Electrical; Python; análisis de estabilidad.
+El modelo es de carácter fenomenológico y académico. Sus parámetros eléctricos no representan directamente mediciones obtenidas de pacientes, por lo que los resultados permiten estudiar tendencias dinámicas sin constituir una validación clínica de la enfermedad.
+
+**Palabras clave:** sistema respiratorio; EPOC; bronquitis crónica; mecánica respiratoria; analogía eléctrica; circuito RLC; modelo de tercer orden; controlador PID; MATLAB; Simulink; Simscape Electrical; Python; simulación *in silico*.
 
 [Volver al contenido](#contenido)
 
@@ -73,29 +74,30 @@ El modelo constituye una aproximación fenomenológica de la mecánica respirato
 
 ### Competencia a desarrollar
 
-Modeliza sistemas fisiológicos mediante analogías eléctricas, ecuaciones diferenciales y funciones de transferencia para analizar su comportamiento dinámico y diseñar estrategias de control mediante técnicas de control clásico.
+Modeliza sistemas fisiológicos mediante analogías eléctricas, ecuaciones diferenciales y funciones de transferencia para analizar su comportamiento dinámico y diseña estrategias de control mediante técnicas de control clásico.
 
-En este proyecto se interpreta la mecánica del sistema respiratorio y las alteraciones asociadas con la EPOC por bronquitis crónica, construyendo un circuito eléctrico equivalente que permite comparar las condiciones control y caso. Se integran el análisis matemático, la simulación computacional, el diseño de un controlador PID y la documentación del proceso de modelado.
+En este proyecto se interpreta la mecánica del sistema respiratorio, considerando las alteraciones asociadas con la EPOC por bronquitis crónica, para construir un circuito eléctrico equivalente de tercer orden. Se comparan las condiciones control y caso, se diseña un controlador PID y se contrastan los resultados obtenidos mediante análisis matemático y simulación computacional.
 
 ### Objetivo general
 
-**Desarrollar y analizar un modelo eléctrico equivalente del sistema respiratorio**, representando las diferencias entre una condición fisiológica normal y una condición asociada con EPOC por bronquitis crónica, mediante funciones de transferencia, simulación computacional y un sistema de control PID que permita modificar la respuesta dinámica del caso.
+**Desarrollar un modelo matemático y eléctrico del sistema respiratorio** que permita analizar las diferencias dinámicas entre una condición fisiológica normal y una condición asociada con EPOC por bronquitis crónica, mediante funciones de transferencia, análisis de estabilidad, simulación computacional y control PID con retroalimentación negativa.
 
 ### Objetivos específicos
 
-- Interpretar la fisiología respiratoria y las alteraciones mecánicas asociadas con la bronquitis crónica obstructiva.
-- Establecer la correspondencia entre presión, flujo aéreo, resistencia, distensibilidad e inertancia con variables y componentes eléctricos.
-- Construir un circuito equivalente de tercer orden para representar dos compartimentos pulmonares.
-- Definir los parámetros del control y del caso, considerando las diferencias en resistencia e inertancia respiratoria.
-- Formular las ecuaciones integro-diferenciales del circuito mediante las leyes de Kirchhoff.
-- Obtener las funciones de transferencia de ambas condiciones utilizando la transformada de Laplace.
-- Calcular los polos, evaluar la estabilidad y determinar el error en estado estacionario.
-- Analizar las respuestas ante un pulso rectangular de duración finita.
+- Interpretar las propiedades mecánicas del sistema respiratorio y las alteraciones asociadas con la bronquitis crónica obstructiva.
+- Establecer una analogía entre presión respiratoria, flujo aéreo, resistencia, distensibilidad e inertancia y sus correspondientes variables eléctricas.
+- Construir un circuito eléctrico equivalente de tercer orden con dos compartimentos respiratorios.
+- Definir los parámetros del control y del caso para representar diferencias en resistencia e inertancia.
+- Formular las ecuaciones integro-diferenciales mediante las leyes de Kirchhoff.
+- Obtener la función de transferencia general y particularizarla para ambas condiciones.
+- Calcular los polos, analizar la estabilidad y determinar el error en estado estacionario.
+- Comparar las respuestas temporales ante una entrada de pulso rectangular.
 - Implementar los modelos mediante MATLAB/Simulink y Simscape Electrical.
 - Diseñar y sintonizar un controlador PID con retroalimentación negativa.
-- Reproducir las simulaciones mediante Python y comparar los resultados computacionales.
-- Documentar el desarrollo mediante el análisis matemático, la bitácora, el ensayo gráfico y las evidencias del proyecto.
-- Organizar los archivos y resultados en un repositorio de GitHub para facilitar su consulta y reproducibilidad.
+- Reproducir las funciones de transferencia y las respuestas mediante Python.
+- Verificar la consistencia entre los resultados matemáticos y computacionales.
+- Elaborar una representación fisiológica del sistema mediante BioRender.
+- Documentar el procedimiento mediante el análisis matemático, la bitácora, el ensayo gráfico y el repositorio de GitHub.
 
 [Volver al contenido](#contenido)
 
@@ -104,17 +106,17 @@ En este proyecto se interpreta la mecánica del sistema respiratorio y las alter
 <a id="temario"></a>
 ## Relación con el temario
 
-El proyecto integra los conocimientos de modelado matemático y control de sistemas fisiológicos mediante el estudio de la mecánica respiratoria y las alteraciones dinámicas asociadas con la enfermedad pulmonar obstructiva.
+El proyecto integra contenidos de modelado matemático, sistemas dinámicos y control clásico mediante su aplicación a la mecánica respiratoria.
 
 | Área temática | Contenidos aplicados |
 |---|---|
 | Sistemas de control retroalimentados | Lazo abierto, lazo cerrado, seguimiento de referencia y respuesta temporal |
-| Modelado matemático de sistemas fisiológicos | Analogías eléctricas, leyes de Kirchhoff, ecuaciones diferenciales y funciones de transferencia |
-| Análisis de sistemas dinámicos | Polos, estabilidad, respuesta transitoria y error en estado estacionario |
+| Modelado matemático | Analogías eléctricas, leyes de Kirchhoff, ecuaciones diferenciales y funciones de transferencia |
+| Análisis de sistemas dinámicos | Polos, estabilidad, ganancia estática y comportamiento transitorio |
 | Diseño de controladores | Control proporcional, integral y derivativo; sintonización mediante PID Tuner |
 | Simulación computacional | MATLAB, Simulink, Simscape Electrical y Python |
 
-El desarrollo relaciona **Fisiología Respiratoria, Ingeniería Eléctrica, Modelado Matemático y Teoría de Control**, permitiendo representar las propiedades mecánicas del sistema respiratorio mediante componentes eléctricos y analizar sus respuestas frente a diferentes condiciones.
+El proyecto relaciona **Fisiología Respiratoria, Ingeniería Eléctrica, Matemáticas Aplicadas y Teoría de Control**, permitiendo estudiar la influencia de las propiedades mecánicas del sistema respiratorio sobre su respuesta dinámica.
 
 [Volver al contenido](#contenido)
 
@@ -123,36 +125,41 @@ El desarrollo relaciona **Fisiología Respiratoria, Ingeniería Eléctrica, Mode
 <a id="analogia"></a>
 ## Modelo físico y analogía eléctrica
 
-### 1. Descripción del sistema fisiológico
+### 1. Descripción fisiológica
 
-La ventilación pulmonar depende de la interacción entre la presión que impulsa el movimiento del aire, la resistencia de las vías respiratorias, la distensibilidad pulmonar y los efectos inerciales asociados con el desplazamiento del gas.
+La ventilación pulmonar depende de la interacción entre la presión que impulsa el movimiento del aire, la resistencia de las vías respiratorias, la distensibilidad de los pulmones y los efectos inerciales asociados con la aceleración del flujo aéreo.
 
-En condiciones fisiológicas normales, estas propiedades permiten el movimiento del aire hacia los compartimentos pulmonares y su posterior salida. En la **EPOC por bronquitis crónica**, la inflamación de las vías aéreas, la hipersecreción de moco y el estrechamiento bronquial incrementan la resistencia al flujo aéreo y modifican el comportamiento dinámico del sistema.
+En condiciones fisiológicas normales, estas propiedades permiten que el sistema responda a los cambios de presión durante la ventilación.
 
-Para representar estas diferencias se utiliza un modelo eléctrico de parámetros concentrados, compuesto por dos ramas respiratorias equivalentes.
+En la **EPOC con fenotipo de bronquitis crónica**, la inflamación persistente, la hipersecreción de moco y el estrechamiento de las vías aéreas aumentan la resistencia al flujo respiratorio. Estas alteraciones pueden producir una distribución desigual de la ventilación y modificar los tiempos de respuesta y recuperación del sistema.
 
-### 2. Correspondencia fisiológica y eléctrica
+Para representar estas diferencias se utiliza un circuito eléctrico equivalente con dos compartimentos respiratorios.
 
-La analogía establece que la **presión respiratoria equivale al voltaje eléctrico**, mientras que el **flujo volumétrico de aire equivale a la corriente eléctrica**.
+### 2. Analogía entre el sistema respiratorio y el circuito eléctrico
+
+Se utiliza una analogía presión-voltaje, en la cual la presión respiratoria se representa mediante voltaje eléctrico y el flujo volumétrico de aire mediante corriente.
 
 | Variable o componente | Representación eléctrica | Interpretación fisiológica |
 |---|---|---|
-| $V_e(t)$ | Voltaje de entrada | Presión impulsora equivalente aplicada a las vías respiratorias |
+| $V_e(t)$ | Voltaje de entrada | Presión impulsora equivalente |
 | $V_s(t)$ | Voltaje de salida | Presión equivalente en el nodo de bifurcación |
 | $i(t)$ | Corriente total | Flujo de aire hacia el sistema |
-| $i_1(t)$ | Corriente de la primera rama | Flujo equivalente hacia el compartimento pulmonar 1 |
-| $i_2(t)$ | Corriente de la segunda rama | Flujo equivalente hacia el compartimento pulmonar 2 |
-| $R_1$ y $R_2$ | Resistencias | Resistencia al flujo aéreo en las dos ramas respiratorias |
+| $i_1(t)$ | Corriente de la rama 1 | Flujo equivalente hacia el compartimento pulmonar 1 |
+| $i_2(t)$ | Corriente de la rama 2 | Flujo equivalente hacia el compartimento pulmonar 2 |
+| $L$ | Inductancia | Inertancia respiratoria |
+| $R_1$ y $R_2$ | Resistencias | Oposición al flujo aéreo en las dos ramas |
 | $C_1$ y $C_2$ | Capacitancias | Distensibilidad de los compartimentos pulmonares |
-| $L$ | Inductancia | Inertancia del aire y de los elementos respiratorios acelerados |
 
-El circuito considera una fuente $V_e(t)$ conectada en serie con la inductancia $L$. Posteriormente, en el nodo $V_s(t)$, se conectan dos ramas en paralelo: la primera contiene $R_1$ y $C_1$ en serie, mientras que la segunda contiene $R_2$ y $C_2$ en serie.
+El circuito considera una fuente de voltaje $V_e(t)$ conectada en serie con una inductancia $L$. Después de la inductancia se encuentra el nodo de salida $V_s(t)$, del cual parten dos ramas en paralelo:
 
-La presencia de una inductancia y dos capacitancias permite representar un **sistema dinámico de tercer orden**.
+- **Rama 1:** resistencia $R_1$ y capacitancia $C_1$ conectadas en serie.
+- **Rama 2:** resistencia $R_2$ y capacitancia $C_2$ conectadas en serie.
 
-### 3. Parámetros del control y del caso
+La inductancia y las dos capacitancias constituyen tres elementos independientes de almacenamiento de energía, por lo que el modelo general presenta una dinámica de tercer orden.
 
-Los parámetros seleccionados para la simulación son:
+### 3. Parámetros eléctricos del control y del caso
+
+Los valores utilizados para representar ambas condiciones son:
 
 | Componente | Control | Caso |
 |---|---:|---:|
@@ -162,27 +169,29 @@ Los parámetros seleccionados para la simulación son:
 | $C_1$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
 | $C_2$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
 
-En el caso correspondiente a EPOC por bronquitis crónica, las resistencias $R_1$ y $R_2$ aumentan de $1\ \Omega$ a $4\ \Omega$, representando una mayor oposición al flujo de aire. También se modifica la inductancia $L$, mientras que las capacitancias $C_1$ y $C_2$ permanecen constantes.
+La condición de referencia presenta resistencias de $1\ \Omega$ y una inductancia de $0.1\ \mathrm{H}$. En el caso asociado con EPOC por bronquitis crónica, ambas resistencias aumentan a $4\ \Omega$ y la inductancia a $1.5\ \mathrm{H}$, mientras que las capacitancias permanecen constantes.
 
-Estos cambios permiten reproducir diferencias en la amplitud, la velocidad de respuesta y la recuperación del sistema frente a un estímulo de presión equivalente.
+El incremento de las resistencias representa una mayor oposición al flujo aéreo. La modificación de la inductancia incrementa la inertancia equivalente del modelo y contribuye a modificar su respuesta transitoria.
 
-### 4. Representación biológica
+Los parámetros fueron seleccionados con fines de simulación académica y no corresponden a mediciones fisiológicas directas.
 
-Se elaboró un diagrama mediante BioRender que relaciona la anatomía respiratoria, los compartimentos pulmonares y las principales variables del modelo eléctrico.
+### 4. Representación biológica del sistema
+
+Se elaboró un diagrama mediante BioRender para relacionar la anatomía del sistema respiratorio, los compartimentos pulmonares y las variables eléctricas utilizadas en el modelo.
 
 ![Representación fisiológica del sistema respiratorio](BioRender_proyecto.jpeg)
 
-**Figura 1.** Representación del sistema respiratorio y comparación entre bronquio sano (control) y EPOC por bronquitis crónica (caso). Elaboración mediante BioRender.
+**Figura 1.** Representación de la mecánica respiratoria mediante una analogía eléctrica, incluyendo la comparación entre bronquio sano (control) y EPOC por bronquitis crónica (caso). Elaboración mediante BioRender.
 
-El diagrama ilustra la correspondencia entre las propiedades respiratorias y los componentes eléctricos. Las condiciones control y caso se implementan mediante dos parametrizaciones del circuito equivalente, no mediante la asignación de una enfermedad diferente a cada rama del mismo circuito.
+El diagrama identifica la presión de entrada, la inertancia respiratoria, la resistencia al flujo y la distensibilidad de los compartimentos pulmonares. Las condiciones control y caso se representan mediante diferentes parámetros del mismo circuito equivalente.
 
-### 5. Alcance de la analogía
+### 5. Alcance del modelo
 
-La representación eléctrica permite analizar cualitativamente la influencia de la resistencia y la inertancia sobre el comportamiento dinámico de un sistema respiratorio simplificado.
+El circuito permite estudiar cualitativamente el efecto de la resistencia y la inertancia sobre la dinámica respiratoria, incluyendo las diferencias en amplitud, velocidad de respuesta y recuperación posterior al estímulo.
 
-Sin embargo, el modelo no reproduce toda la complejidad anatómica y fisiológica de la enfermedad, como la limitación espiratoria no lineal, el atrapamiento aéreo, el intercambio gaseoso o la regulación neuromuscular de la respiración.
+La representación no incorpora todos los mecanismos fisiopatológicos de la EPOC, como la limitación no lineal del flujo espiratorio, el atrapamiento aéreo complejo, el intercambio gaseoso o la regulación neuromuscular de la ventilación.
 
-Los valores de los componentes se consideran parámetros académicos seleccionados para comparar respuestas dinámicas, por lo que no deben interpretarse directamente como magnitudes clínicas medidas en pacientes.
+Por lo tanto, el modelo se utiliza como una herramienta académica para el análisis de sistemas fisiológicos y no como una representación clínica completa de la enfermedad.
 
 [Volver al contenido](#contenido)
 
@@ -193,74 +202,68 @@ Los valores de los componentes se consideran parámetros académicos seleccionad
 
 ### 1. Ecuaciones integro-diferenciales
 
-El circuito eléctrico equivalente del sistema respiratorio está formado por una inductancia $L$ conectada en serie con dos ramas paralelas. Cada rama contiene una resistencia y una capacitancia conectadas en serie.
+El modelo eléctrico del sistema respiratorio está formado por una inductancia $L$ conectada en serie con dos ramas paralelas, cada una compuesta por una resistencia y una capacitancia.
 
 Aplicando la ley de corrientes de Kirchhoff en el nodo de bifurcación:
 
 ```math
-i(t)=i_1(t)+i_2(t).
+i(t)=i_1(t)+i_2(t)
 ```
 
-Mediante la ley de voltajes de Kirchhoff, la entrada se relaciona con la caída de tensión en la inductancia y el voltaje de salida:
+Mediante la ley de voltajes de Kirchhoff, la relación entre la entrada y la salida es:
 
 ```math
-V_e(t)=L\frac{di(t)}{dt}+V_s(t).
+V_e(t)=L\frac{di(t)}{dt}+V_s(t)
 ```
 
-Para las ramas correspondientes a los compartimentos pulmonares:
+Para la primera rama:
 
 ```math
-V_s(t)=R_1i_1(t)+\frac{1}{C_1}\int_0^t i_1(\tau)\,d\tau.
+V_s(t)=R_1i_1(t)+\frac{1}{C_1}\int_0^t i_1(\tau)\,d\tau
 ```
+
+Para la segunda rama:
 
 ```math
-V_s(t)=R_2i_2(t)+\frac{1}{C_2}\int_0^t i_2(\tau)\,d\tau.
+V_s(t)=R_2i_2(t)+\frac{1}{C_2}\int_0^t i_2(\tau)\,d\tau
 ```
 
-Estas ecuaciones representan la relación entre el estímulo de presión equivalente, la inertancia respiratoria, las resistencias al flujo aéreo y la distensibilidad de los compartimentos pulmonares.
+Estas ecuaciones describen la interacción entre la presión impulsora equivalente, la inertancia respiratoria y las propiedades resistivas y capacitivas de los compartimentos pulmonares.
 
-### 2. Función de transferencia
+### 2. Obtención de la función de transferencia
 
 Aplicando la transformada de Laplace con condiciones iniciales nulas:
 
 ```math
-V_e(s)=LsI(s)+V_s(s).
+V_e(s)=LsI(s)+V_s(s)
 ```
 
-Las corrientes de las ramas se expresan como:
+Las corrientes correspondientes a ambas ramas se expresan mediante:
 
 ```math
-I_1(s)=\frac{V_s(s)}{R_1+\frac{1}{C_1s}}.
+I_1(s)=\frac{C_1sV_s(s)}{R_1C_1s+1}
 ```
 
 ```math
-I_2(s)=\frac{V_s(s)}{R_2+\frac{1}{C_2s}}.
+I_2(s)=\frac{C_2sV_s(s)}{R_2C_2s+1}
 ```
 
-Sustituyendo ambas corrientes en la ecuación de entrada:
+Sustituyendo las corrientes en la ecuación de entrada:
 
 ```math
-V_e(s)=Ls[I_1(s)+I_2(s)]+V_s(s).
+V_e(s)=V_s(s)\left[1+
+\frac{LC_1s^2}{R_1C_1s+1}+
+\frac{LC_2s^2}{R_2C_2s+1}\right]
 ```
 
-La expresión resultante es:
-
-```math
-V_e(s)=V_s(s)\left[
-1+\frac{LC_1s^2}{R_1C_1s+1}
-+\frac{LC_2s^2}{R_2C_2s+1}
-\right].
-```
-
-Agrupando términos y despejando la función de transferencia:
+Al desarrollar, agrupar los términos y despejar la relación entre la salida y la entrada se obtiene:
 
 ```math
 \boxed{
 G(s)=\frac{V_s(s)}{V_e(s)}
 =
 \frac{
-R_1R_2C_1C_2s^2+
-(R_1C_1+R_2C_2)s+1
+R_1R_2C_1C_2s^2+(R_1C_1+R_2C_2)s+1
 }{
 LC_1C_2(R_1+R_2)s^3+
 [L(C_1+C_2)+R_1R_2C_1C_2]s^2+
@@ -269,17 +272,19 @@ LC_1C_2(R_1+R_2)s^3+
 }
 ```
 
-La presencia de la inductancia y las dos capacitancias da lugar a un modelo dinámico de tercer orden.
+Esta función de transferencia corresponde a la representación general del circuito RLC desarrollado para el proyecto.
 
-### 3. Función de transferencia del control
+### 3. Funciones de transferencia del control y del caso
 
-Los parámetros correspondientes al individuo sano son:
+**Condición de referencia (control)**
+
+Se utilizan los parámetros:
 
 - $L=0.1\ \mathrm{H}$
 - $R_1=R_2=1\ \Omega$
 - $C_1=C_2=0.5\ \mathrm{F}$
 
-Sustituyendo estos valores:
+Al sustituir estos valores:
 
 ```math
 \boxed{
@@ -289,15 +294,15 @@ G_{\mathrm{control}}(s)=
 }
 ```
 
-### 4. Función de transferencia del caso
+**Condición alterada (caso)**
 
-Para representar el comportamiento asociado con EPOC por bronquitis crónica se utilizan:
+Para representar la EPOC por bronquitis crónica se utilizan:
 
 - $L=1.5\ \mathrm{H}$
 - $R_1=R_2=4\ \Omega$
 - $C_1=C_2=0.5\ \mathrm{F}$
 
-Sustituyendo los parámetros:
+La función resultante es:
 
 ```math
 \boxed{
@@ -307,53 +312,53 @@ G_{\mathrm{caso}}(s)=
 }
 ```
 
-Las funciones de transferencia presentan diferentes coeficientes debido al incremento de las resistencias y la inductancia del caso, lo que modifica la dinámica transitoria del sistema.
+Las expresiones obtenidas coinciden con los coeficientes utilizados en el programa de Python y permiten comparar las diferencias dinámicas entre ambas condiciones.
 
-### 5. Representación mediante ecuaciones de estado
+### 4. Representación mediante ecuaciones de estado
 
-Se seleccionan como variables de estado la corriente de la inductancia y los voltajes de los capacitores:
+Se definen las variables de estado:
 
 ```math
 x_1(t)=i(t),\qquad
 x_2(t)=V_{C_1}(t),\qquad
-x_3(t)=V_{C_2}(t).
+x_3(t)=V_{C_2}(t)
 ```
 
-El voltaje de salida se obtiene mediante:
+La salida del sistema se expresa como:
 
 ```math
 V_s(t)=
-\frac{x_1(t)+\frac{x_2(t)}{R_1}+\frac{x_3(t)}{R_2}}
-{\frac{1}{R_1}+\frac{1}{R_2}}.
+\frac{
+x_1(t)+\frac{x_2(t)}{R_1}+\frac{x_3(t)}{R_2}
+}{
+\frac{1}{R_1}+\frac{1}{R_2}
+}
 ```
 
 Las ecuaciones diferenciales de primer orden son:
 
 ```math
 \boxed{
-\frac{dx_1(t)}{dt}
-=
+\frac{dx_1(t)}{dt}=
 \frac{V_e(t)-V_s(t)}{L}
 }
 ```
 
 ```math
 \boxed{
-\frac{dx_2(t)}{dt}
-=
+\frac{dx_2(t)}{dt}=
 \frac{V_s(t)-x_2(t)}{R_1C_1}
 }
 ```
 
 ```math
 \boxed{
-\frac{dx_3(t)}{dt}
-=
+\frac{dx_3(t)}{dt}=
 \frac{V_s(t)-x_3(t)}{R_2C_2}
 }
 ```
 
-Esta representación permite implementar el modelo mediante bloques de integración en Simulink y verificar su equivalencia con las funciones de transferencia y el circuito de Simscape Electrical.
+Esta representación permite construir el modelo mediante bloques de integración en Simulink y comparar su comportamiento con las funciones de transferencia y el circuito equivalente de Simscape Electrical.
 
 [Volver al contenido](#contenido)
 
@@ -364,16 +369,16 @@ Esta representación permite implementar el modelo mediante bloques de integraci
 
 ### 1. Error en estado estacionario
 
-Para calcular el error en estado estacionario ante una entrada escalón unitario se utiliza el teorema del valor final:
+Para analizar el error en estado estacionario ante una entrada escalón unitario se aplica el teorema del valor final:
 
 ```math
-e_{ss}=\lim_{s\to0}sE(s).
+e_{ss}=\lim_{s\to0}sE(s)
 ```
 
-Considerando un sistema estable y una entrada escalón unitario:
+Considerando una entrada escalón unitario y definiendo el error como la diferencia entre la entrada y la salida:
 
 ```math
-E(s)=\frac{1-G(s)}{s}.
+E(s)=\frac{1-G(s)}{s}
 ```
 
 Por lo tanto:
@@ -387,49 +392,39 @@ e_{ss}=1-G(0)
 **Condición de referencia (control)**
 
 ```math
-G_{\mathrm{control}}(0)=
-\frac{1}{1}=1.
+G_{\mathrm{control}}(0)=\frac{1}{1}=1
 ```
 
 ```math
 \boxed{
-e_{ss,\mathrm{control}}=1-1=0
+e_{ss,\mathrm{control}}=0
 }
 ```
 
 **Condición alterada (caso)**
 
 ```math
-G_{\mathrm{caso}}(0)=
-\frac{1}{1}=1.
+G_{\mathrm{caso}}(0)=\frac{1}{1}=1
 ```
 
 ```math
 \boxed{
-e_{ss,\mathrm{caso}}=1-1=0
+e_{ss,\mathrm{caso}}=0
 }
 ```
 
-Ambas condiciones presentan una ganancia estática unitaria. Esto significa que, ante una entrada escalón sostenida, las respuestas convergen al mismo valor final, aunque sus comportamientos transitorios son diferentes.
+Ambos modelos presentan ganancia estática unitaria y error estacionario nulo ante un escalón unitario sostenido.
 
-La diferencia estacionaria entre ambas condiciones es:
+Esto significa que las principales diferencias entre el control y el caso se presentan durante la respuesta transitoria y no en su valor final.
 
-```math
-\boxed{
-\Delta V_s(\infty)=1-1=0
-}
-```
+### 2. Polos del sistema
 
-Este resultado corresponde al análisis ante un escalón unitario. En la simulación del proyecto se utiliza un pulso rectangular de duración finita, por lo que la entrada regresa a cero y ambas salidas también tienden a cero después de finalizar el estímulo.
-
-### 2. Cálculo de polos
-
-Los polos se determinan a partir de las raíces del denominador de cada función de transferencia.
+Los polos se calculan a partir de las raíces de los denominadores de las funciones de transferencia.
 
 **Condición de referencia (control)**
 
 ```math
-0.05s^3+0.35s^2+s+1=0.
+0.05s^3+0.35s^2+s+1=0
 ```
 
 Los polos obtenidos son:
@@ -437,9 +432,9 @@ Los polos obtenidos son:
 ```math
 \boxed{
 \begin{aligned}
-\lambda_1&=-2,\\
-\lambda_2&=-2.5+j1.9365,\\
-\lambda_3&=-2.5-j1.9365.
+\lambda_1&=-2\\
+\lambda_2&=-2.5+j1.9365\\
+\lambda_3&=-2.5-j1.9365
 \end{aligned}
 }
 ```
@@ -447,7 +442,7 @@ Los polos obtenidos son:
 **Condición alterada (caso)**
 
 ```math
-3s^3+5.5s^2+4s+1=0.
+3s^3+5.5s^2+4s+1=0
 ```
 
 Los polos correspondientes son:
@@ -455,37 +450,53 @@ Los polos correspondientes son:
 ```math
 \boxed{
 \begin{aligned}
-\lambda_1&=-0.5,\\
-\lambda_2&=-0.6667+j0.4714,\\
-\lambda_3&=-0.6667-j0.4714.
+\lambda_1&=-0.5\\
+\lambda_2&=-0.6667+j0.4714\\
+\lambda_3&=-0.6667-j0.4714
 \end{aligned}
 }
 ```
 
-### 3. Interpretación de estabilidad
+### 3. Estabilidad y comportamiento dinámico
 
-Los polos del control y del caso presentan parte real negativa. Por lo tanto, ambos sistemas son **asintóticamente estables**.
+Todos los polos presentan parte real negativa, por lo que ambas condiciones son asintóticamente estables.
 
-La presencia de polos complejos conjugados indica que los modelos incluyen modos dinámicos oscilatorios amortiguados.
+Las raíces complejas conjugadas indican la presencia de modos oscilatorios amortiguados. Los polos del caso se encuentran más próximos al eje imaginario, lo que corresponde a una respuesta más lenta y una recuperación prolongada.
 
 | Característica | Control | Caso |
 |---|---|---|
-| Orden del modelo | Tercero | Tercero |
+| Orden del denominador | Tercero | Tercero |
 | Polo real | $-2$ | $-0.5$ |
 | Polos complejos | $-2.5\pm j1.9365$ | $-0.6667\pm j0.4714$ |
 | Ganancia estática | $1$ | $1$ |
 | Error estacionario al escalón | $0$ | $0$ |
 | Estabilidad | Estable | Estable |
 
-Los polos del caso se encuentran más próximos al eje imaginario que los del control, lo que indica una dinámica más lenta y una recuperación prolongada después del estímulo.
+Debido a que las dos ramas del circuito tienen parámetros simétricos en cada condición, existe una cancelación polo-cero en ambas funciones de transferencia.
 
-### 4. Análisis de la respuesta temporal
+En el control:
 
-Ante el pulso rectangular, la respuesta del control presenta una evolución rápida, mientras que la condición asociada con EPOC muestra un incremento más gradual y una recuperación más lenta.
+```math
+G_{\mathrm{control}}(s)=
+\frac{0.5s+1}{0.1s^2+0.5s+1}
+```
 
-Las diferencias se explican por las modificaciones de las resistencias y de la inductancia, que alteran los tiempos característicos y el amortiguamiento del sistema.
+En el caso:
 
-El análisis de polos permite anticipar las diferencias observadas en las simulaciones de MATLAB/Simulink y Python.
+```math
+G_{\mathrm{caso}}(s)=
+\frac{2s+1}{1.5s^2+2s+1}
+```
+
+Estas expresiones reducidas describen la misma relación entrada-salida bajo condiciones iniciales nulas. Por ello, aunque la representación física utiliza tres elementos de almacenamiento, la dinámica observable entre $V_e(t)$ y $V_s(t)$ puede representarse mediante una función de transferencia mínima de segundo orden.
+
+### 4. Predicción de la respuesta temporal
+
+Ante un pulso rectangular se espera que el control presente una respuesta rápida, con una recuperación relativamente corta después de finalizar el estímulo.
+
+El caso asociado con EPOC por bronquitis crónica presenta una evolución más gradual y una recuperación prolongada debido al incremento de resistencia e inertancia.
+
+Estas diferencias se observan en las simulaciones de MATLAB/Simulink y Python, y constituyen la base para evaluar el efecto del controlador PID.
 
 [Volver al contenido](#contenido)
 
@@ -494,11 +505,11 @@ El análisis de polos permite anticipar las diferencias observadas en las simula
 <a id="senales"></a>
 ## Señales de entrada y condiciones de simulación
 
-### 1. Señal de entrada
+### 1. Selección de la señal de entrada
 
-Para evaluar las condiciones control y caso se utiliza un **pulso rectangular unitario**, aplicado durante un intervalo de tiempo limitado.
+Se utiliza un **pulso rectangular unitario** para representar un estímulo de presión equivalente aplicado durante un intervalo de tiempo limitado.
 
-La señal se define mediante:
+La señal está definida mediante:
 
 ```math
 \boxed{
@@ -513,33 +524,31 @@ De manera equivalente:
 ```math
 V_e(t)=
 \begin{cases}
-0, & t<1,\\
-1, & 1\leq t<2,\\
-0, & t\geq2.
+0, & t<1\\
+1, & 1\leq t<2\\
+0, & t\geq2
 \end{cases}
 ```
 
-El pulso presenta una amplitud de $1\ \mathrm{V}$ y una duración de $1\ \mathrm{s}$.
+La señal tiene una amplitud de $1\ \mathrm{V}$ y una duración de $1\ \mathrm{s}$, iniciando en $t=1\ \mathrm{s}$ y finalizando en $t=2\ \mathrm{s}$.
 
-Esta señal permite observar tres etapas: la condición inicial sin estímulo, la respuesta durante la aplicación del pulso y la recuperación posterior.
-
-La entrada representa un estímulo de presión equivalente normalizado y no una presión respiratoria clínica expresada directamente en unidades fisiológicas.
+La selección de esta entrada permite analizar tres etapas: condición inicial, respuesta durante el estímulo y recuperación posterior.
 
 ### 2. Condiciones de simulación
 
 | Parámetro | MATLAB/Simulink | Python |
 |---|---|---|
-| Intervalo temporal | $0$ a $10\ \mathrm{s}$ | $0$ a $10\ \mathrm{s}$ |
-| Señal de entrada | Pulso rectangular | Pulso rectangular |
+| Tiempo inicial | $0\ \mathrm{s}$ | $0\ \mathrm{s}$ |
+| Tiempo final | $10\ \mathrm{s}$ | $10\ \mathrm{s}$ |
+| Entrada | Pulso rectangular | Pulso rectangular |
 | Amplitud | $1\ \mathrm{V}$ | $1\ \mathrm{V}$ |
-| Inicio del pulso | $1\ \mathrm{s}$ | $1\ \mathrm{s}$ |
-| Final del pulso | $2\ \mathrm{s}$ | $2\ \mathrm{s}$ |
-| Solver | `ode15s` | `forced_response` |
-| Paso máximo / discretización | $10^{-3}\ \mathrm{s}$ | $10^{-3}\ \mathrm{s}$ |
+| Duración del pulso | $1\ \mathrm{s}$ | $1\ \mathrm{s}$ |
+| Solver / método | `ode15s` | `forced_response` |
+| Paso máximo / muestreo | $10^{-3}\ \mathrm{s}$ | $10^{-3}\ \mathrm{s}$ |
 
 ### 3. Configuración en MATLAB
 
-El modelo se ejecuta mediante el cuaderno computacional utilizando:
+El modelo se ejecuta mediante el cuaderno computacional:
 
 ```matlab
 clc; clear; close all; warning('off','all')
@@ -554,7 +563,7 @@ x = sim('sistema',parameters);
 
 ### 4. Configuración en Python
 
-El vector de tiempo y la señal rectangular se generan mediante:
+La entrada rectangular se genera mediante:
 
 ```python
 x0,t0,tend,dt,w,h = 0,0,10,1E-3,7,3.5
@@ -568,16 +577,16 @@ u2[round(1/dt):round(2/dt)] = 1
 u = u2[:,np.newaxis]
 ```
 
-### 5. Señales analizadas
+### 5. Señales de análisis
 
-La comparación considera cuatro señales principales:
+Las respuestas estudiadas son:
 
-- **$V_e(t)$:** entrada aplicada al sistema.
-- **$V_{s,\mathrm{control}}(t)$:** respuesta del individuo sano.
-- **$V_{s,\mathrm{caso}}(t)$:** respuesta correspondiente a EPOC por bronquitis crónica.
-- **$V_{s,\mathrm{PID}}(t)$:** respuesta del caso con controlador PID.
+- **Entrada:** $V_e(t)$.
+- **Control:** $V_{s,\mathrm{control}}(t)$.
+- **Caso:** $V_{s,\mathrm{caso}}(t)$.
+- **Sistema con controlador:** $V_{s,\mathrm{PID}}(t)$.
 
-La representación conjunta de estas señales permite comparar sus amplitudes, tiempos de respuesta, comportamiento transitorio y recuperación posterior al estímulo.
+Estas señales se representan conjuntamente para comparar sus amplitudes, tiempos de respuesta, comportamiento oscilatorio y recuperación después del estímulo.
 
 [Volver al contenido](#contenido)
 
@@ -586,46 +595,48 @@ La representación conjunta de estas señales permite comparar sus amplitudes, t
 <a id="matlab"></a>
 ## Implementación en MATLAB, Simulink y Simscape
 
-La implementación computacional se desarrolla utilizando tres representaciones complementarias: ecuaciones diferenciales, funciones de transferencia y circuitos eléctricos equivalentes.
+El sistema respiratorio se implementa mediante tres representaciones complementarias que permiten verificar las ecuaciones del modelo y reproducir las respuestas correspondientes al control y al caso.
 
 | Implementación | Descripción | Propósito |
 |---|---|---|
-| Ecuaciones diferenciales | Modelo de tercer orden mediante bloques de Simulink | Representar matemáticamente la dinámica respiratoria |
-| Funciones de transferencia | Modelos de control y caso | Comparar las respuestas temporales |
-| Simscape Electrical | Circuitos RLC equivalentes | Reproducir la analogía eléctrica del sistema |
+| Ecuaciones diferenciales | Bloques de integración y operaciones algebraicas | Representar la dinámica del circuito |
+| Funciones de transferencia | Modelos del control y del caso | Analizar y comparar las respuestas temporales |
+| Simscape Electrical | Circuitos RLC equivalentes | Reproducir la estructura eléctrica del sistema |
 
-### 1. Modelo mediante ecuaciones diferenciales
+### 1. Implementación matemática
 
-El sistema se representa mediante las relaciones obtenidas a partir de las leyes de Kirchhoff:
+La representación mediante ecuaciones diferenciales se construye a partir de las leyes de Kirchhoff y las relaciones constitutivas de los componentes.
+
+Las ecuaciones utilizadas son:
 
 ```math
-V_e(t)=L\frac{di(t)}{dt}+V_s(t).
+V_e(t)=L\frac{di(t)}{dt}+V_s(t)
 ```
 
 ```math
-i(t)=i_1(t)+i_2(t).
+i(t)=i_1(t)+i_2(t)
 ```
 
 ```math
-V_s(t)=R_1i_1(t)+\frac{1}{C_1}\int_0^t i_1(\tau)\,d\tau.
+V_s(t)=R_1i_1(t)+\frac{1}{C_1}\int_0^t i_1(\tau)\,d\tau
 ```
 
 ```math
-V_s(t)=R_2i_2(t)+\frac{1}{C_2}\int_0^t i_2(\tau)\,d\tau.
+V_s(t)=R_2i_2(t)+\frac{1}{C_2}\int_0^t i_2(\tau)\,d\tau
 ```
 
-Estas ecuaciones permiten construir una representación mediante bloques de integración y operaciones algebraicas para comparar las condiciones control y caso.
+Estas expresiones permiten representar el comportamiento de ambos compartimentos respiratorios mediante bloques de Simulink.
 
-### 2. Modelo mediante funciones de transferencia
+### 2. Implementación de funciones de transferencia
 
-Las funciones utilizadas son:
+Las funciones correspondientes a ambas condiciones son:
 
 **Control:**
 
 ```math
 G_{\mathrm{control}}(s)=
 \frac{0.25s^2+s+1}
-{0.05s^3+0.35s^2+s+1}.
+{0.05s^3+0.35s^2+s+1}
 ```
 
 **Caso:**
@@ -633,100 +644,94 @@ G_{\mathrm{control}}(s)=
 ```math
 G_{\mathrm{caso}}(s)=
 \frac{4s^2+4s+1}
-{3s^3+5.5s^2+4s+1}.
+{3s^3+5.5s^2+4s+1}
 ```
 
-Estas representaciones permiten analizar el comportamiento de ambos sistemas frente al mismo pulso rectangular y verificar las diferencias en sus respuestas transitorias.
+Los modelos se someten a la misma entrada rectangular para comparar sus respuestas dinámicas.
 
-### 3. Modelo en Simscape Electrical
+### 3. Implementación en Simscape Electrical
 
-En Simscape Electrical se construye un circuito equivalente compuesto por:
+El circuito equivalente se construye utilizando una fuente de voltaje controlada, una inductancia conectada en serie y dos ramas resistivo-capacitivas conectadas en paralelo.
 
-- Una fuente de voltaje controlada por $V_e(t)$.
-- Una inductancia $L$ conectada en serie con la entrada.
-- Una rama formada por $R_1$ y $C_1$ conectados en serie.
-- Una segunda rama formada por $R_2$ y $C_2$ conectados en serie.
-- Un sensor de voltaje conectado al nodo de salida $V_s(t)$.
+La salida $V_s(t)$ se obtiene mediante un sensor de voltaje conectado al nodo de bifurcación.
 
-Los valores de los componentes se modifican para representar las condiciones control y caso, manteniendo la misma estructura del circuito.
+Para la condición control se utilizan resistencias de $1\ \Omega$ y una inductancia de $0.1\ \mathrm{H}$. En el caso, las resistencias aumentan a $4\ \Omega$ y la inductancia a $1.5\ \mathrm{H}$.
 
-### 4. Ejecución desde MATLAB
+Las capacitancias permanecen constantes en $0.5\ \mathrm{F}$.
 
-El cuaderno computacional permite ejecutar el modelo de Simulink y recuperar las señales obtenidas durante la simulación.
+### 4. Ejecución desde el cuaderno computacional
 
-Las variables utilizadas son:
+El modelo de Simulink se ejecuta mediante MATLAB y se recuperan las señales registradas durante la simulación.
 
 | Variable | Descripción |
 |---|---|
-| `x.t` | Vector de tiempo |
+| `x.t` | Vector temporal |
 | `x.Ve` | Señal de entrada |
 | `x.Fsx` | Respuesta del control |
 | `x.Fsy` | Respuesta del caso |
-| `x.PID` | Respuesta del sistema con controlador |
+| `x.PID` | Respuesta con controlador PID |
 
-La representación gráfica se realiza mediante:
+La representación gráfica se genera mediante:
 
 ```matlab
 plotsignals(x.t,x.Ve,x.Fsx,x.Fsy,x.PID,'Control y caso');
 ```
 
-Las señales se exportan en formato PDF vectorial mediante:
+Las figuras se exportan en formato PDF vectorial utilizando:
 
 ```matlab
 exportgraphics(gcf,[signal,'_matlab.pdf'],'ContentType','vector')
 ```
 
-El archivo generado contiene la comparación de las respuestas del control, caso y sistema con PID durante el intervalo de simulación.
+El archivo `Control y caso_matlab.pdf` contiene las respuestas comparativas durante el intervalo de $0$ a $10\ \mathrm{s}$.
 
-### 5. Comparación de las respuestas
+### 5. Verificación de las representaciones
 
-La simulación del control presenta una respuesta rápida durante la aplicación del pulso, seguida de un transitorio amortiguado cuando finaliza el estímulo.
+La comparación de los modelos permite comprobar la relación entre las ecuaciones diferenciales, las funciones de transferencia y los circuitos eléctricos equivalentes.
 
-En el caso asociado con EPOC por bronquitis crónica, la respuesta es más lenta y presenta una recuperación prolongada, consistente con la ubicación de sus polos en el plano complejo.
+La condición control presenta una respuesta más rápida, mientras que el caso asociado con EPOC presenta una dinámica más lenta y una recuperación prolongada.
 
-La incorporación del controlador PID modifica la respuesta del caso para mejorar el seguimiento de la señal de entrada.
-
-Los resultados obtenidos se reproducen mediante Python, permitiendo realizar una verificación cruzada de las funciones de transferencia, la estabilidad y las respuestas temporales.
+Posteriormente, se incorpora un controlador PID para modificar la respuesta del caso y se reproducen las simulaciones mediante Python para verificar la consistencia de los resultados.
 
 [Volver al contenido](#contenido)
 
 ---
 
+
 <a id="pid"></a>
 ## Control en lazo cerrado y sintonización PID
 
-### 1. Sistema de retroalimentación negativa
+### 1. Retroalimentación negativa
 
-Para modificar el comportamiento dinámico del caso asociado con EPOC por bronquitis crónica se implementa un **controlador proporcional-integral-derivativo (PID)** con retroalimentación negativa unitaria.
+Para modificar la respuesta dinámica del modelo correspondiente a EPOC por bronquitis crónica se implementa un **controlador proporcional-integral-derivativo (PID)** con retroalimentación negativa unitaria.
 
-El controlador recibe la diferencia entre la señal de referencia y la salida del sistema:
+El controlador recibe el error entre la señal de referencia y la salida del caso:
 
 ```math
-e(t)=r(t)-V_{s,\mathrm{PID}}(t).
+e(t)=r(t)-V_{s,\mathrm{PID}}(t)
 ```
 
-La ley de control PID ideal se expresa mediante:
+La ley de control PID ideal se expresa como:
 
 ```math
-u_c(t)=K_Pe(t)+K_I\int_0^t e(\tau)\,d\tau+K_D\frac{de(t)}{dt}.
+u_c(t)=K_Pe(t)+K_I\int_0^t e(\tau)\,d\tau+K_D\frac{de(t)}{dt}
 ```
 
 En el dominio de Laplace:
 
 ```math
-K(s)=K_P+\frac{K_I}{s}+K_Ds.
+K(s)=K_P+\frac{K_I}{s}+K_Ds
 ```
 
-Para evitar una amplificación excesiva de las componentes de alta frecuencia, se incorpora un filtro en la acción derivativa:
+Para limitar la amplificación de componentes de alta frecuencia se utiliza una acción derivativa filtrada:
 
 ```math
 \boxed{
-K(s)=K_P+\frac{K_I}{s}+
-\frac{K_DN_fs}{s+N_f}
+K(s)=K_P+\frac{K_I}{s}+\frac{K_DN_fs}{s+N_f}
 }
 ```
 
-La función de transferencia del sistema en lazo cerrado es:
+La función de transferencia del sistema con retroalimentación negativa unitaria es:
 
 ```math
 \boxed{
@@ -735,11 +740,13 @@ T(s)=\frac{K(s)G_{\mathrm{caso}}(s)}
 }
 ```
 
+En esta implementación, la referencia corresponde al pulso rectangular aplicado al sistema. La respuesta del control se utiliza como señal de comparación para evaluar las diferencias dinámicas entre ambas condiciones.
+
 ### 2. Sintonización del controlador
 
-La sintonización se realizó mediante la herramienta **PID Tuner de MATLAB/Simulink**, considerando las características dinámicas de la planta correspondiente al caso.
+La sintonización se realizó mediante **PID Tuner de MATLAB/Simulink**, ajustando las ganancias del controlador para modificar la respuesta transitoria del caso.
 
-Las ganancias seleccionadas fueron:
+Los parámetros obtenidos fueron:
 
 | Parámetro | Valor |
 |---|---:|
@@ -747,19 +754,21 @@ Las ganancias seleccionadas fueron:
 | Ganancia integral $K_I$ | 226785.159192 |
 | Ganancia derivativa $K_D$ | 0.135853 |
 
-En la captura de PID Tuner se registra un coeficiente de filtrado derivativo de aproximadamente $N_f=4885.731$. Para la reproducción numérica en Python se empleó $N_f=50$, con el objetivo de limitar la acción derivativa ante los cambios abruptos del pulso rectangular.
+La evidencia de sintonización se encuentra documentada en el archivo `PID.jpeg`, que contiene la configuración del controlador y los indicadores de desempeño obtenidos mediante PID Tuner.
 
-### 3. Función de transferencia del controlador en Python
+La configuración de MATLAB presenta un coeficiente de filtrado derivativo aproximado de $N_f=4885.731$, mientras que en Python se emplea $N_f=50$. Esta diferencia debe considerarse al comparar cuantitativamente las respuestas de ambos modelos controlados.
 
-La configuración utilizada en Python corresponde a:
+### 3. Función de transferencia del PID en Python
+
+Para la reproducción computacional se utiliza:
 
 ```math
 K(s)=958.373770+
 \frac{226785.159192}{s}+
-\frac{0.135853(50)s}{s+50}.
+\frac{0.135853(50)s}{s+50}
 ```
 
-Agrupando los términos:
+Al desarrollar y agrupar términos:
 
 ```math
 \boxed{
@@ -767,32 +776,28 @@ K(s)=
 \frac{
 965.166420s^2+
 274703.847692s+
-11339257.9596
+11339257.959600
 }{
 s^2+50s
 }
 }
 ```
 
-La implementación utiliza el modelo del caso:
+La planta correspondiente al caso está representada por:
 
 ```math
 G_{\mathrm{caso}}(s)=
 \frac{4s^2+4s+1}
-{3s^3+5.5s^2+4s+1}.
+{3s^3+5.5s^2+4s+1}
 ```
 
-El controlador permite modificar la respuesta transitoria del caso y mejorar el seguimiento de la señal de referencia aplicada.
+El controlador permite aumentar la rapidez de seguimiento de la señal aplicada, modificando la dinámica del modelo alterado mediante retroalimentación negativa.
 
-### 4. Evidencia de sintonización
+### 4. Interpretación del control
 
-![Sintonización del controlador PID](PID.jpeg)
+La acción proporcional responde al error instantáneo, la integral acumula el error para mejorar el seguimiento sostenido y la derivativa filtrada actúa sobre las variaciones rápidas de la señal.
 
-**Figura 2.** Interfaz PID Tuner de MATLAB/Simulink, mostrando las ganancias del controlador, la respuesta sintonizada, el comportamiento del bloque y los indicadores de desempeño.
-
-En la configuración sintonizada mostrada en la figura se observa un tiempo de subida aproximado de $0.00135\ \mathrm{s}$, un tiempo de establecimiento de $0.0104\ \mathrm{s}$ y un sobreimpulso de $10.2\%$.
-
-Estos indicadores corresponden a la prueba de seguimiento al escalón de PID Tuner. La respuesta al pulso rectangular de la simulación completa se analiza de manera independiente.
+El diseño permite comparar el comportamiento del caso sin controlador y con controlador, identificando los cambios en el tiempo de respuesta, el sobreimpulso y la recuperación posterior al estímulo.
 
 [Volver al contenido](#contenido)
 
@@ -801,47 +806,48 @@ Estos indicadores corresponden a la prueba de seguimiento al escalón de PID Tun
 <a id="python"></a>
 ## Reproducción en Python
 
-La implementación en Python permite reproducir las funciones de transferencia del sistema respiratorio, analizar su estabilidad y comparar las respuestas del control, caso y sistema con controlador PID.
+La implementación en Python permite reproducir las funciones de transferencia del sistema respiratorio y analizar las respuestas de las condiciones control, caso y caso con controlador PID.
 
-Se utilizan las bibliotecas **NumPy, Matplotlib, SciPy, Python Control Systems Library y pandas** para el procesamiento numérico y la representación de las señales.
+Se utilizan **NumPy, Matplotlib y Python Control Systems Library**, además de las bibliotecas importadas en el programa original.
 
-### 1. Definición de los modelos
+### 1. Definición de las funciones de transferencia
 
-Las funciones de transferencia se establecen mediante:
+Los modelos se construyen utilizando los coeficientes obtenidos mediante el análisis matemático:
 
 ```python
+# Condición control
 numControl = [0.25, 1.0, 1.0]
 denControl = [0.05, 0.35, 1.0, 1.0]
 
-sysControl = ctrl.tf(numControl,denControl)
+sysControl = ctrl.tf(numControl, denControl)
 
+# Condición caso
 numCaso = [4.0, 4.0, 1.0]
 denCaso = [3.0, 5.5, 4.0, 1.0]
 
-sysCaso = ctrl.tf(numCaso,denCaso)
+sysCaso = ctrl.tf(numCaso, denCaso)
 ```
 
-Los polos se calculan utilizando `np.roots`, mientras que la ganancia estática se determina mediante `ctrl.dcgain`.
+Los polos se calculan mediante `np.roots`, mientras que la ganancia estática se obtiene mediante `ctrl.dcgain`.
 
-### 2. Implementación del controlador PID
+### 2. Implementación del controlador
 
-El programa incorpora una función que construye el controlador filtrado y el sistema en lazo cerrado:
+El programa define una función para construir el controlador PID filtrado y conectar la planta mediante retroalimentación negativa:
 
 ```python
-def controlador_pid(kP,kI,kD,sys,N_filtro=50.0):
-
+def controlador_pid(kP, kI, kD, sys, N_filtro=50.0):
     numPID = [
-        kP+kD*N_filtro,
-        kI+kP*N_filtro,
-        kI*N_filtro
+        kP + kD * N_filtro,
+        kI + kP * N_filtro,
+        kI * N_filtro
     ]
 
-    denPID = [1.0,N_filtro,0.0]
+    denPID = [1.0, N_filtro, 0.0]
 
-    PID = ctrl.tf(numPID,denPID)
+    PID = ctrl.tf(numPID, denPID)
 
     sysPID = ctrl.feedback(
-        ctrl.series(PID,sys),
+        ctrl.series(PID, sys),
         1,
         sign=-1
     )
@@ -849,7 +855,7 @@ def controlador_pid(kP,kI,kD,sys,N_filtro=50.0):
     return sysPID
 ```
 
-Los parámetros empleados son:
+Las ganancias utilizadas son:
 
 ```python
 kP = 958.373770
@@ -857,52 +863,46 @@ kI = 226785.159192
 kD = 0.135853
 
 casoPID = controlador_pid(
-    kP,kI,kD,sysCaso,N_filtro=50.0
+    kP, kI, kD, sysCaso, N_filtro=50.0
 )
 ```
 
 ### 3. Simulación de las respuestas
 
-Las respuestas de los sistemas en lazo abierto se obtienen mediante:
+El programa utiliza `forced_response` para obtener las respuestas ante el pulso rectangular.
 
 ```python
-def openloop(t,sys,entrada):
-    _,PAu = ctrl.forced_response(sys,t,entrada,x0)
+def openloop(t, sys, entrada):
+    _, PAu = ctrl.forced_response(sys, t, entrada, x0)
     return PAu
-```
 
-Para el sistema con controlador se utiliza:
-
-```python
-def closedloop(t,sysPID,entrada):
-    _,PIDu = ctrl.forced_response(sysPID,t,entrada,x0)
+def closedloop(t, sysPID, entrada):
+    _, PIDu = ctrl.forced_response(sysPID, t, entrada, x0)
     return PIDu
 ```
 
-Finalmente:
+Las señales se calculan mediante:
 
 ```python
-Fsx = openloop(t,sysControl,u[:,0])
-Fsy = openloop(t,sysCaso,u[:,0])
-PIDu = closedloop(t,casoPID,u[:,0])
+Fsx = openloop(t, sysControl, u[:,0])
+Fsy = openloop(t, sysCaso, u[:,0])
+PIDu = closedloop(t, casoPID, u[:,0])
 ```
 
-Las tres respuestas se obtienen utilizando la misma entrada rectangular, permitiendo comparar su comportamiento dinámico durante el estímulo y la recuperación.
+La simulación utiliza un intervalo de $0$ a $10\ \mathrm{s}$ y una discretización de $10^{-3}\ \mathrm{s}$.
 
-### 4. Representación gráfica
+### 4. Generación de resultados
 
-El programa genera una figura con cuatro señales:
+El programa representa cuatro señales:
 
-| Señal | Variable de Python | Color |
+| Señal | Variable | Color |
 |---|---|---|
 | Entrada | `u` | Azul |
 | Control | `Fsx` | Rosa |
 | Caso | `Fsy` | Verde oscuro |
 | Caso con PID | `PIDu` | Verde claro discontinuo |
 
-El intervalo de simulación es de $0$ a $10\ \mathrm{s}$, con una discretización de $10^{-3}\ \mathrm{s}$.
-
-El resultado se exporta mediante:
+La figura se exporta mediante:
 
 ```python
 fg.savefig(
@@ -911,24 +911,20 @@ fg.savefig(
 )
 ```
 
-**Resultado generado:** `Control y caso_python.pdf`.
-
-La simulación permite verificar la diferencia de respuesta entre el control y el caso, así como el efecto del controlador PID sobre la dinámica transitoria.
+El archivo generado es `Control y caso_python.pdf`, que permite comparar las respuestas temporales del sistema y verificar los resultados obtenidos mediante MATLAB/Simulink.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="laboratorio"></a>
-## Controlador analógico y laboratorio
+## Implementación eléctrica y verificación del modelo
 
-### 1. Representación eléctrica del sistema
+### 1. Circuito eléctrico equivalente
 
-La implementación física equivalente se fundamenta en el circuito RLC de tercer orden utilizado durante el modelado del sistema respiratorio.
+La implementación del sistema respiratorio se desarrolla mediante un circuito RLC formado por una inductancia en serie con dos ramas resistivo-capacitivas conectadas en paralelo.
 
-El circuito está compuesto por una inductancia conectada en serie con la entrada y dos ramas paralelas, cada una formada por una resistencia y una capacitancia en serie.
-
-Los parámetros utilizados se resumen a continuación:
+Los parámetros empleados para ambas condiciones son:
 
 | Componente | Control | Caso |
 |---|---:|---:|
@@ -938,44 +934,51 @@ Los parámetros utilizados se resumen a continuación:
 | $C_1$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
 | $C_2$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
 
-Estos valores se utilizan como parámetros académicos para reproducir diferencias dinámicas entre las condiciones control y caso.
+La estructura permite representar dos compartimentos respiratorios y estudiar el efecto de las modificaciones de resistencia e inertancia sobre la dinámica del sistema.
 
 ### 2. Implementación en Simscape Electrical
 
-Mediante Simscape Electrical se construyó el circuito equivalente utilizando:
+El circuito se construyó mediante los componentes y bloques de Simscape Electrical:
 
-- Fuente de voltaje controlada.
-- Inductancia $L$.
-- Resistencias $R_1$ y $R_2$.
-- Capacitancias $C_1$ y $C_2$.
-- Sensor de voltaje.
-- Referencia eléctrica y bloques de configuración del solver.
+- Fuente de voltaje controlada por $V_e(t)$.
+- Inductancia $L$ conectada en serie.
+- Resistencia $R_1$ y capacitancia $C_1$ en la primera rama.
+- Resistencia $R_2$ y capacitancia $C_2$ en la segunda rama.
+- Sensor de voltaje para medir $V_s(t)$.
+- Referencia eléctrica y configuración del solver.
 
-La señal de entrada se aplica a la fuente controlada y la salida $V_s(t)$ se obtiene en el nodo de bifurcación previo a las dos ramas.
+La señal de entrada se aplica a ambos modelos, utilizando sus respectivos parámetros para obtener las respuestas correspondientes al control y al caso.
 
-El circuito permite comparar las respuestas del control y del caso ante el pulso rectangular definido para el proyecto.
+### 3. Integración del controlador
 
-### 3. Representación del controlador analógico
+El sistema con controlador PID se implementa mediante un bloque de control conectado a la planta del caso en retroalimentación negativa.
 
-El controlador PID puede representarse mediante una combinación de etapas proporcional, integral y derivativa, implementadas conceptualmente mediante amplificadores operacionales y redes resistivo-capacitivas.
-
-La representación ideal está dada por:
+Su funcionamiento se expresa mediante:
 
 ```math
-K(s)=K_P+\frac{K_I}{s}+K_Ds.
+e(t)=r(t)-V_{s,\mathrm{PID}}(t)
 ```
 
-Las ganancias utilizadas en el proyecto corresponden a las obtenidas durante la sintonización mediante PID Tuner.
+```math
+u_c(t)=K_Pe(t)+K_I\int_0^t e(\tau)\,d\tau+K_D\frac{de(t)}{dt}
+```
 
-Para una realización analógica deben considerarse el filtrado de la acción derivativa, los valores comerciales de los componentes, las tolerancias eléctricas y las limitaciones de los amplificadores operacionales.
+En la implementación computacional, el bloque PID utiliza la configuración de sintonización establecida en MATLAB/Simulink.
 
-### 4. Verificación del modelo
+La evidencia de los parámetros seleccionados se conserva en `PID.jpeg`.
 
-La comprobación del circuito equivalente se desarrolla mediante la comparación entre las respuestas de Simulink, Simscape Electrical y Python.
+### 4. Verificación del comportamiento
 
-Las diferencias entre las condiciones control y caso permiten evaluar el efecto del incremento de resistencia e inertancia sobre el comportamiento del modelo respiratorio.
+La verificación del modelo se realiza mediante la comparación de las respuestas obtenidas a partir de:
 
-Esta comparación constituye una verificación computacional del modelo eléctrico. No debe confundirse con una validación clínica de la EPOC ni con mediciones obtenidas directamente de pacientes.
+- Ecuaciones diferenciales y funciones de transferencia.
+- Circuitos equivalentes en Simscape Electrical.
+- Simulación en MATLAB/Simulink.
+- Reproducción numérica en Python.
+
+La comparación permite analizar las diferencias en amplitud, tiempo de respuesta, amortiguamiento y recuperación posterior al estímulo.
+
+Los resultados constituyen una verificación computacional de la analogía eléctrica. Debido al carácter fenomenológico del modelo, no representan una validación experimental o clínica de la EPOC.
 
 [Volver al contenido](#contenido)
 
@@ -984,55 +987,55 @@ Esta comparación constituye una verificación computacional del modelo eléctri
 <a id="resultados"></a>
 ## Resultados y verificación cruzada
 
-El proyecto permite comparar las respuestas del sistema respiratorio en condiciones de referencia y de EPOC por bronquitis crónica mediante el análisis matemático y la simulación computacional.
+Las simulaciones permiten comparar las respuestas dinámicas del control y del caso asociado con EPOC por bronquitis crónica, así como evaluar el efecto del controlador PID sobre la planta alterada.
 
-Los resultados se obtuvieron mediante MATLAB/Simulink, Simscape Electrical y Python, utilizando las mismas funciones de transferencia y la entrada rectangular definida para el proyecto.
+Los resultados se obtienen mediante MATLAB/Simulink y Python utilizando las funciones de transferencia desarrolladas en el análisis matemático.
 
-### 1. Comparación de las respuestas
+### 1. Respuestas en lazo abierto
 
-Para la condición control se utiliza:
+Las funciones de transferencia utilizadas son:
+
+**Control:**
 
 ```math
 G_{\mathrm{control}}(s)=
 \frac{0.25s^2+s+1}
-{0.05s^3+0.35s^2+s+1}.
+{0.05s^3+0.35s^2+s+1}
 ```
 
-Para el caso asociado con EPOC:
+**Caso:**
 
 ```math
 G_{\mathrm{caso}}(s)=
 \frac{4s^2+4s+1}
-{3s^3+5.5s^2+4s+1}.
+{3s^3+5.5s^2+4s+1}
 ```
 
-La simulación permite identificar diferencias en la amplitud, la velocidad de respuesta y la recuperación posterior al estímulo.
+Ante el pulso rectangular, el control presenta una respuesta rápida, mientras que el caso muestra una evolución más lenta y una recuperación prolongada.
 
-El control presenta una respuesta rápida ante la aplicación del pulso, mientras que el caso desarrolla una respuesta más gradual y mantiene un transitorio prolongado después de finalizar la entrada.
+Estas diferencias se relacionan con el incremento de las resistencias y de la inductancia del modelo alterado.
 
 ### 2. Resultados del análisis de estabilidad
 
-Los polos obtenidos son:
+Los polos calculados para ambas condiciones son:
 
-| Condición | Polos | Estabilidad |
+| Condición | Polos del denominador | Estabilidad |
 |---|---|---|
-| Control | $-2$, $-2.5\pm j1.9365$ | Estable |
-| Caso | $-0.5$, $-0.6667\pm j0.4714$ | Estable |
+| Control | $-2$ y $-2.5\pm j1.9365$ | Estable |
+| Caso | $-0.5$ y $-0.6667\pm j0.4714$ | Estable |
 
-Ambos modelos presentan polos con parte real negativa, por lo que son asintóticamente estables.
+Todos los polos presentan parte real negativa, por lo que ambos modelos son asintóticamente estables.
 
-La posición de los polos del caso, más próxima al eje imaginario, indica una dinámica más lenta y una recuperación prolongada respecto al control.
+Debido a la simetría de las ramas, existe una cancelación polo-cero. En consecuencia, la dinámica observable entrada-salida puede representarse mediante funciones de transferencia mínimas de segundo orden.
+
+Los polos restantes del caso se encuentran más próximos al eje imaginario, indicando una respuesta más lenta que la del control.
 
 ### 3. Error en estado estacionario
 
-Las funciones de transferencia presentan ganancia estática unitaria:
+Las dos condiciones presentan ganancia estática unitaria:
 
 ```math
-G_{\mathrm{control}}(0)=1.
-```
-
-```math
-G_{\mathrm{caso}}(0)=1.
+G_{\mathrm{control}}(0)=G_{\mathrm{caso}}(0)=1
 ```
 
 Por lo tanto, ante una entrada escalón unitario:
@@ -1044,90 +1047,110 @@ e_{ss,\mathrm{caso}}=0
 }
 ```
 
-Este resultado indica que ambas condiciones convergen al mismo valor final ante un escalón sostenido. Sin embargo, sus respuestas transitorias son diferentes.
+Este resultado corresponde a una entrada escalón sostenida. Para el pulso rectangular utilizado en las simulaciones, ambas respuestas regresan progresivamente al valor basal una vez finalizado el estímulo.
 
-En la simulación se utiliza un pulso rectangular que finaliza en $t=2\ \mathrm{s}$; por ello, las respuestas retornan progresivamente al valor basal después del estímulo.
+### 4. Respuesta del sistema con PID
 
-### 4. Comparación con controlador PID
+La incorporación del controlador PID modifica la dinámica del caso y aumenta la rapidez de seguimiento de la señal de entrada.
 
-La implementación del PID permite modificar la respuesta dinámica del caso mediante retroalimentación negativa.
+En la simulación de MATLAB se observa una respuesta controlada más rápida que la del caso en lazo abierto, acompañada de un sobreimpulso durante el inicio del estímulo.
 
-En las figuras de MATLAB, la respuesta controlada presenta una evolución más rápida que el caso sin controlador y muestra un sobreimpulso durante el intervalo de aplicación del pulso.
+Después de finalizar el pulso, la respuesta del sistema controlado presenta un transitorio amortiguado antes de regresar al nivel basal.
 
-Después de finalizar el estímulo, la respuesta controlada presenta un transitorio amortiguado antes de regresar al valor basal.
+El controlador reduce el tiempo de respuesta, aunque introduce diferencias transitorias respecto a las señales del control y del caso sin retroalimentación.
 
-La acción del controlador mejora la rapidez de seguimiento de la entrada, aunque no elimina completamente los efectos transitorios asociados con los cambios abruptos del pulso.
+### 5. Resultados de MATLAB y Python
 
-### 5. Resultados en MATLAB/Simulink
+Los resultados del proyecto se documentan mediante los archivos:
 
-El cuaderno computacional de MATLAB genera la comparación entre las señales de entrada, control, caso y sistema con controlador PID.
+| Plataforma | Archivo | Contenido |
+|---|---|---|
+| MATLAB/Simulink | `Control y caso_matlab.pdf` | Entrada, control, caso y sistema con PID |
+| Python | `Control y caso_python.pdf` | Reproducción de las respuestas mediante funciones de transferencia |
 
-**Archivo de resultados:** [Control y caso_matlab.pdf](Control%20y%20caso_matlab.pdf)
+Ambas implementaciones permiten observar las diferencias entre las condiciones y evaluar la influencia del controlador sobre el comportamiento transitorio.
 
-La figura permite observar el comportamiento de las respuestas durante el intervalo de $0$ a $10\ \mathrm{s}$, así como las diferencias entre las condiciones en lazo abierto y la respuesta del sistema controlado.
-
-### 6. Resultados en Python
-
-La implementación en Python reproduce los modelos mediante las mismas funciones de transferencia y ganancias PID.
-
-**Archivo de resultados:** [Control y caso_python.pdf](Control%20y%20caso_python.pdf)
-
-Las señales permiten observar la diferencia entre la respuesta rápida del control, la respuesta más lenta del caso y el comportamiento de la planta con controlador.
-
-### 7. Verificación cruzada
+### 6. Verificación cruzada
 
 | Característica | MATLAB/Simulink | Python |
 |---|---|---|
 | Entrada | Pulso rectangular | Pulso rectangular |
-| Intervalo de simulación | $0$ a $10\ \mathrm{s}$ | $0$ a $10\ \mathrm{s}$ |
-| Control | Respuesta rápida | Respuesta rápida |
-| Caso | Respuesta más lenta | Respuesta más lenta |
-| Sistema con PID | Seguimiento rápido con sobreimpulso | Seguimiento rápido con sobreimpulso |
+| Intervalo | $0$ a $10\ \mathrm{s}$ | $0$ a $10\ \mathrm{s}$ |
+| Modelo de control | Misma función de transferencia | Misma función de transferencia |
+| Modelo del caso | Misma función de transferencia | Misma función de transferencia |
+| Controlador | PID sintonizado en Simulink | PID con filtro $N_f=50$ |
 | Resultado | Figura PDF vectorial | Figura PDF |
 
-Las simulaciones presentan un comportamiento cualitativamente consistente, aunque la configuración del filtro derivativo debe mantenerse uniforme para realizar una comparación cuantitativa exacta entre ambas implementaciones.
+Las respuestas en lazo abierto se fundamentan en los mismos modelos matemáticos. Para obtener una comparación cuantitativa exacta de las respuestas en lazo cerrado, es necesario considerar que el filtro derivativo utilizado en Python es diferente del mostrado por PID Tuner.
 
-### 8. Discusión de resultados
+### 7. Discusión de resultados
 
-Los resultados obtenidos muestran que el incremento de las resistencias y de la inductancia modifica la dinámica del modelo respiratorio sin alterar su ganancia estática.
+Los resultados muestran que el incremento de la resistencia y la inertancia modifica la dinámica del modelo respiratorio sin alterar su ganancia estática.
 
-El caso correspondiente a EPOC por bronquitis crónica presenta una respuesta más lenta y una recuperación prolongada, características compatibles cualitativamente con una mayor oposición al flujo aéreo.
+La condición asociada con EPOC presenta una respuesta más lenta y una recuperación prolongada, mientras que el controlador PID permite aumentar la rapidez de seguimiento de la señal aplicada.
 
-La incorporación de un controlador PID permite modificar estas características dinámicas, incrementando la rapidez de respuesta del sistema.
+La comparación entre las funciones de transferencia, las simulaciones de MATLAB y la reproducción en Python permite verificar la consistencia general del modelo y analizar sus características dinámicas.
 
-El modelo ofrece una representación académica simplificada de la mecánica respiratoria y permite relacionar conceptos de fisiología, análisis de sistemas dinámicos y teoría de control. No representa un procedimiento terapéutico ni un modelo clínico validado.
+El proyecto constituye una representación académica simplificada de la mecánica respiratoria y no debe interpretarse como un modelo clínico validado ni como una intervención terapéutica para pacientes con EPOC.
 
 [Volver al contenido](#contenido)
 
 ---
 
-
 <a id="flujo"></a>
 ## Flujo de trabajo
 
+El proyecto se desarrolló mediante cinco etapas que integran la interpretación fisiológica, la formulación matemática, la simulación computacional, el diseño del controlador y la documentación de resultados.
+
 ```mermaid
-flowchart TD
-    A["Seleccion del sistema respiratorio y la EPOC"] --> B["Analisis fisiologico y analogia electrica"]
-    B --> C["Circuito RLC de tercer orden"]
-    C --> D["Definicion de parametros: control y caso"]
-    D --> E["Leyes de Kirchhoff"]
-    E --> F["Ecuaciones integro-diferenciales"]
-    F --> G["Funciones de transferencia"]
-    G --> H["Polos, estabilidad y error estacionario"]
-    H --> I["Simulacion en MATLAB y Simulink"]
-    I --> J["Circuitos en Simscape Electrical"]
-    J --> K["Comparacion de respuestas en lazo abierto"]
-    K --> L["Diseno y sintonizacion del controlador PID"]
-    L --> M["Simulacion en lazo cerrado"]
-    M --> N["Reproduccion en Python"]
-    N --> O["Verificacion cruzada de resultados"]
-    O --> P["Analisis matematico, bitacora y ensayo grafico"]
-    P --> Q["Documentacion del proyecto en GitHub"]
+flowchart TB
+    subgraph A["ETAPA 1 — FUNDAMENTO FISIOLÓGICO"]
+        direction LR
+        A1["Sistema respiratorio"] --> A2["EPOC por bronquitis crónica"]
+        A2 --> A3["Analogía eléctrica RLC"]
+    end
+
+    subgraph B["ETAPA 2 — MODELADO MATEMÁTICO"]
+        direction LR
+        B1["Leyes de Kirchhoff"] --> B2["Ecuaciones diferenciales"]
+        B2 --> B3["Funciones de transferencia"]
+        B3 --> B4["Polos y estabilidad"]
+    end
+
+    subgraph C["ETAPA 3 — SIMULACIÓN COMPUTACIONAL"]
+        direction LR
+        C1["MATLAB / Simulink"] --> C2["Control y caso"]
+        C3["Simscape Electrical"] --> C2
+        C4["Python"] --> C2
+    end
+
+    subgraph D["ETAPA 4 — DISEÑO DE CONTROL"]
+        direction LR
+        D1["Retroalimentación negativa"] --> D2["Sintonización PID"]
+        D2 --> D3["Respuesta en lazo cerrado"]
+    end
+
+    subgraph E["ETAPA 5 — VERIFICACIÓN Y DOCUMENTACIÓN"]
+        direction LR
+        E1["Comparación de resultados"] --> E2["Análisis matemático y bitácora"]
+        E2 --> E3["Ensayo gráfico y README"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    style A fill:#e8f0fa,stroke:#4775a8,color:#173354
+    style B fill:#e7f2ed,stroke:#508a70,color:#173b2b
+    style C fill:#f0ebfa,stroke:#8269aa,color:#392457
+    style D fill:#faedf2,stroke:#b76c8a,color:#60273e
+    style E fill:#f8f1e5,stroke:#b69a61,color:#55401c
 ```
 
-El procedimiento integra la interpretación de la mecánica respiratoria, el modelado matemático, la simulación computacional y el diseño de un controlador PID.
+**Figura 2.** Diagrama general del procedimiento de modelado, simulación, control y documentación del sistema respiratorio.
 
-La comparación entre las condiciones control y caso permite analizar los efectos del incremento de la resistencia y la inertancia sobre la respuesta del sistema respiratorio. Finalmente, la verificación cruzada permite contrastar las implementaciones de MATLAB/Simulink y Python.
+El flujo de trabajo permite relacionar los fundamentos fisiológicos con las representaciones matemáticas y computacionales. La comparación entre las condiciones control y caso constituye la base para evaluar la estrategia de control y verificar la consistencia de los resultados.
 
 [Volver al contenido](#contenido)
 
@@ -1136,17 +1159,17 @@ La comparación entre las condiciones control y caso permite analizar los efecto
 <a id="actividades"></a>
 ## Actividades del estudiante
 
-El proyecto final comprende cuatro etapas principales, desde la selección del sistema fisiológico hasta la documentación de los resultados.
+El desarrollo del proyecto final comprende cuatro etapas principales, desde la investigación fisiológica hasta la integración de las evidencias y la documentación académica.
 
 ### Etapa 1. Investigación y modelado fisiológico
 
-- [x] Seleccionar el sistema fisiológico y la enfermedad de estudio.
-- [x] Investigar el funcionamiento normal del sistema respiratorio.
-- [x] Identificar las alteraciones mecánicas asociadas con EPOC por bronquitis crónica.
-- [x] Elaborar la analogía entre variables respiratorias y componentes eléctricos.
+- [x] Seleccionar el sistema respiratorio y la EPOC por bronquitis crónica como caso de estudio.
+- [x] Investigar las propiedades mecánicas de la ventilación pulmonar.
+- [x] Identificar las alteraciones respiratorias asociadas con la bronquitis crónica obstructiva.
+- [x] Establecer la analogía entre presión, flujo aéreo, resistencia, distensibilidad e inertancia.
 - [x] Diseñar el circuito eléctrico equivalente de tercer orden.
 - [x] Definir los parámetros correspondientes al control y al caso.
-- [x] Justificar la selección de un pulso rectangular como señal de entrada.
+- [x] Justificar la selección del pulso rectangular como señal de entrada.
 - [x] Elaborar la representación fisiológica mediante BioRender.
 
 ### Etapa 2. Formulación y análisis matemático
@@ -1154,36 +1177,36 @@ El proyecto final comprende cuatro etapas principales, desde la selección del s
 - [x] Aplicar las leyes de Kirchhoff al circuito equivalente.
 - [x] Formular las ecuaciones integro-diferenciales.
 - [x] Obtener la función de transferencia general mediante la transformada de Laplace.
-- [x] Calcular las funciones de transferencia del control y del caso.
-- [x] Determinar los polos de ambas condiciones.
-- [x] Analizar la estabilidad y el comportamiento transitorio.
-- [x] Calcular el error en estado estacionario.
-- [x] Documentar el procedimiento mediante el análisis matemático.
+- [x] Determinar las funciones de transferencia del control y del caso.
+- [x] Calcular los polos y analizar la estabilidad de los sistemas.
+- [x] Determinar el error en estado estacionario ante una entrada escalón unitario.
+- [x] Analizar las diferencias de respuesta transitoria entre ambas condiciones.
+- [x] Integrar el desarrollo de las ecuaciones y cálculos en el documento de análisis matemático.
 
 ### Etapa 3. Simulación y diseño del controlador
 
-- [x] Implementar el circuito equivalente mediante Simscape Electrical.
-- [x] Construir las funciones de transferencia en Simulink.
-- [x] Aplicar el pulso rectangular a las condiciones control y caso.
-- [x] Comparar las respuestas en lazo abierto.
-- [x] Incorporar un controlador PID con retroalimentación negativa.
+- [x] Implementar las funciones de transferencia mediante Simulink.
+- [x] Construir el circuito equivalente mediante Simscape Electrical.
+- [x] Aplicar una entrada rectangular unitaria.
+- [x] Comparar las respuestas del control y del caso en lazo abierto.
+- [x] Implementar el controlador PID con retroalimentación negativa.
 - [x] Sintonizar las ganancias mediante PID Tuner.
-- [x] Analizar la respuesta del caso con controlador.
+- [x] Analizar el comportamiento de la planta en lazo cerrado.
 - [x] Ejecutar el cuaderno computacional de MATLAB.
-- [x] Reproducir las funciones de transferencia y el controlador en Python.
-- [x] Generar las figuras y exportarlas en formato PDF.
-- [x] Comparar los resultados de ambas plataformas.
+- [x] Reproducir las simulaciones mediante Python.
+- [x] Exportar los resultados gráficos en formato PDF.
+- [x] Comparar las respuestas obtenidas en ambas plataformas.
 
 ### Etapa 4. Integración y documentación
 
-- [x] Elaborar la bitácora del proyecto final.
-- [x] Integrar el análisis matemático.
+- [x] Elaborar la bitácora del proyecto.
+- [x] Incorporar el análisis matemático.
 - [x] Elaborar el ensayo gráfico.
-- [x] Documentar las ganancias y la sintonización del controlador.
-- [x] Incorporar las figuras obtenidas en MATLAB y Python.
-- [x] Integrar la representación biológica desarrollada en BioRender.
-- [x] Organizar los códigos, modelos y documentos del proyecto.
-- [x] Elaborar el README con el procedimiento, resultados y referencias.
+- [x] Documentar los resultados de MATLAB/Simulink y Python.
+- [x] Conservar la evidencia de sintonización del controlador en `PID.jpeg`.
+- [x] Integrar la representación fisiológica de BioRender.
+- [x] Organizar los archivos computacionales y documentos del proyecto.
+- [x] Elaborar el README con el procedimiento, las ecuaciones y los resultados.
 - [x] Documentar el trabajo colaborativo de las tres integrantes.
 
 [Volver al contenido](#contenido)
@@ -1197,26 +1220,42 @@ El repositorio contiene los archivos correspondientes al modelado matemático, l
 
 ```text
 .
-├── README.md                         # Documentacion general del proyecto
-├── LICENSE                           # Licencia del repositorio
-├── analisismath.pdf                  # Desarrollo matematico del sistema
-├── Proyecto 00 Bitacora.pdf          # Bitacora del proyecto final
-├── Ensayo grafico.pdf                # Ensayo grafico del proyecto
-├── BioRender_proyecto.jpeg           # Representacion fisiologica
-├── PID.jpeg                          # Evidencia de sintonizacion PID
-├── sistema.slx                       # Modelo de Simulink y Simscape
-├── Control y caso_matlab.pdf         # Resultados obtenidos en MATLAB
-├── Control y caso_python.pdf         # Resultados obtenidos en Python
-├── [Cuaderno de MATLAB]              # Archivo computacional .mlx
-├── [Programa de Python]              # Codigo fuente .py
-└── [Documentacion complementaria]    # Archivos adicionales del proyecto
+├── README.md
+├── LICENSE
+├── sistema.slx
+├── Arredondo23212179_Gamez23212193_Soriano23212231.py
+├── Arrendondo23212179_Gamez23212193_Soriano23212231.mlx
+├── Arrendondo23212179_Gamez23212193_Soriano23212231.pdf
+├── Control y caso_matlab.pdf
+├── Control y caso_python.pdf
+├── BioRender_proyecto.jpeg
+├── PID.jpeg
+├── analisismath.pdf
+├── Proyecto 00 Bitacora.pdf
+└── Ensayo grafico.pdf
 ```
 
-**Organización:** los documentos permiten consultar el procedimiento de análisis, las funciones de transferencia, las simulaciones y los resultados del controlador.
+### Descripción de los archivos
 
-El análisis matemático contiene la deducción de las ecuaciones del sistema. La bitácora documenta las decisiones y el desarrollo del proyecto, mientras que el ensayo gráfico integra la explicación visual del modelo y sus resultados.
+| Archivo | Contenido |
+|---|---|
+| `README.md` | Documentación general del proyecto |
+| `LICENSE` | Licencia del repositorio |
+| `sistema.slx` | Modelo desarrollado en Simulink y Simscape Electrical |
+| `Arredondo23212179_Gamez23212193_Soriano23212231.py` | Código de simulación y control en Python |
+| `Arrendondo23212179_Gamez23212193_Soriano23212231.mlx` | Cuaderno computacional de MATLAB |
+| `Arrendondo23212179_Gamez23212193_Soriano23212231.pdf` | Exportación del cuaderno de MATLAB |
+| `Control y caso_matlab.pdf` | Respuestas obtenidas mediante MATLAB |
+| `Control y caso_python.pdf` | Respuestas obtenidas mediante Python |
+| `BioRender_proyecto.jpeg` | Representación fisiológica del sistema respiratorio |
+| `PID.jpeg` | Evidencia de sintonización del controlador |
+| `analisismath.pdf` | Desarrollo y análisis matemático |
+| `Proyecto 00 Bitacora.pdf` | Registro del desarrollo del proyecto |
+| `Ensayo grafico.pdf` | Ensayo gráfico del proyecto final |
 
-Los archivos de MATLAB y Python permiten reproducir la simulación y verificar la consistencia entre las diferentes implementaciones.
+Los archivos computacionales permiten reproducir las funciones de transferencia y las simulaciones desarrolladas. Los documentos complementarios integran el procedimiento matemático, las decisiones de modelado y la interpretación de los resultados.
+
+La representación fisiológica se muestra directamente en la sección 4 del README, mientras que la evidencia de sintonización del PID se conserva como archivo independiente.
 
 [Volver al contenido](#contenido)
 
@@ -1227,44 +1266,32 @@ Los archivos de MATLAB y Python permiten reproducir la simulación y verificar l
 
 ### Software
 
-- **MATLAB:** análisis numérico, ejecución del cuaderno computacional y generación de resultados.
-- **Simulink:** implementación de funciones de transferencia y sistemas de control.
-- **Simscape Electrical:** construcción de los circuitos eléctricos equivalentes.
-- **PID Tuner:** sintonización de las ganancias proporcional, integral y derivativa.
-- **Python:** reproducción y análisis computacional de las funciones de transferencia.
-- **NumPy:** operaciones numéricas y cálculo de raíces.
-- **Matplotlib:** visualización y exportación de las respuestas.
-- **SciPy:** herramientas de análisis y procesamiento numérico.
-- **Python Control Systems Library:** funciones de transferencia, simulación de respuestas y retroalimentación.
-- **pandas:** biblioteca incluida en el programa.
-- **BioRender:** elaboración del diagrama fisiológico.
-- **Git y GitHub:** organización, documentación y consulta de los archivos del proyecto.
+- **MATLAB:** ejecución del cuaderno computacional y análisis numérico.
+- **Simulink:** implementación de funciones de transferencia y control retroalimentado.
+- **Simscape Electrical:** construcción del circuito eléctrico equivalente.
+- **PID Tuner:** sintonización de las ganancias del controlador.
+- **Python:** reproducción numérica de las simulaciones.
+- **NumPy:** operaciones matemáticas y cálculo de raíces.
+- **Matplotlib:** visualización y exportación de figuras.
+- **Python Control Systems Library:** funciones de transferencia, simulaciones y retroalimentación.
+- **SciPy y pandas:** bibliotecas importadas en el programa.
+- **BioRender:** elaboración de la representación fisiológica.
+- **Git y GitHub:** organización y documentación del proyecto.
 
-### Parámetros de simulación
+### Configuración de la simulación
 
-| Parámetro | Configuración |
+| Parámetro | Valor |
 |---|---|
-| Tiempo inicial | $0\ \mathrm{s}$ |
-| Tiempo final | $10\ \mathrm{s}$ |
+| Intervalo de simulación | $0$ a $10\ \mathrm{s}$ |
 | Entrada | Pulso rectangular unitario |
 | Inicio del pulso | $1\ \mathrm{s}$ |
 | Final del pulso | $2\ \mathrm{s}$ |
 | Amplitud | $1\ \mathrm{V}$ |
 | Solver de MATLAB | `ode15s` |
-| Paso máximo en MATLAB | $10^{-3}\ \mathrm{s}$ |
-| Discretización en Python | $10^{-3}\ \mathrm{s}$ |
+| Paso máximo de MATLAB | $10^{-3}\ \mathrm{s}$ |
+| Discretización de Python | $10^{-3}\ \mathrm{s}$ |
 
-### Parámetros eléctricos
-
-| Componente | Control | Caso |
-|---|---:|---:|
-| $L$ | $0.1\ \mathrm{H}$ | $1.5\ \mathrm{H}$ |
-| $R_1$ | $1\ \Omega$ | $4\ \Omega$ |
-| $R_2$ | $1\ \Omega$ | $4\ \Omega$ |
-| $C_1$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
-| $C_2$ | $0.5\ \mathrm{F}$ | $0.5\ \mathrm{F}$ |
-
-Los parámetros se seleccionan con fines académicos para representar diferencias dinámicas entre un sistema respiratorio de referencia y un modelo asociado con EPOC por bronquitis crónica.
+Los parámetros eléctricos y las funciones de transferencia de ambas condiciones se especifican en las secciones 4 y 5. Para reproducir los resultados deben conservarse las condiciones iniciales, los valores de los componentes y la señal de entrada utilizada.
 
 [Volver al contenido](#contenido)
 
@@ -1276,53 +1303,51 @@ Los parámetros se seleccionan con fines académicos para representar diferencia
 ### Secuencia de reproducción
 
 1. Consultar la descripción fisiológica del sistema respiratorio y las alteraciones relacionadas con EPOC por bronquitis crónica.
-2. Identificar la relación entre presión, flujo aéreo, resistencia, distensibilidad e inertancia.
-3. Construir el circuito eléctrico equivalente con una inductancia y dos ramas resistivo-capacitivas.
-4. Definir los parámetros correspondientes al control y al caso.
-5. Aplicar las leyes de Kirchhoff y obtener las ecuaciones integro-diferenciales del circuito.
-6. Utilizar la transformada de Laplace para obtener la función de transferencia de tercer orden.
-7. Sustituir los parámetros y calcular los polos, la estabilidad y el error en estado estacionario.
-8. Implementar las funciones de transferencia y circuitos equivalentes en MATLAB/Simulink y Simscape Electrical.
-9. Aplicar un pulso rectangular unitario entre $t=1\ \mathrm{s}$ y $t=2\ \mathrm{s}$.
-10. Comparar las respuestas del control y del caso en lazo abierto.
-11. Incorporar un controlador PID con retroalimentación negativa.
-12. Sintonizar las ganancias del controlador mediante PID Tuner.
-13. Ejecutar el cuaderno computacional de MATLAB y exportar los resultados.
-14. Reproducir los modelos y el controlador PID mediante Python.
-15. Comparar las respuestas obtenidas en ambas plataformas, considerando las diferencias de configuración del filtro derivativo.
-16. Integrar el análisis matemático, la bitácora y el ensayo gráfico.
-17. Incorporar el diagrama BioRender y las evidencias del controlador.
-18. Documentar el procedimiento y los resultados mediante el repositorio de GitHub.
+2. Identificar la correspondencia entre las variables respiratorias y los componentes eléctricos.
+3. Construir el circuito equivalente con una inductancia y dos ramas resistivo-capacitivas.
+4. Definir los parámetros del control y del caso.
+5. Aplicar las leyes de Kirchhoff para obtener las ecuaciones integro-diferenciales.
+6. Utilizar la transformada de Laplace para obtener la función de transferencia.
+7. Calcular los polos, la estabilidad y el error en estado estacionario.
+8. Implementar los modelos mediante MATLAB/Simulink y Simscape Electrical.
+9. Aplicar el pulso rectangular unitario y comparar las respuestas en lazo abierto.
+10. Incorporar el controlador PID y sintonizar sus ganancias mediante PID Tuner.
+11. Ejecutar el cuaderno de MATLAB y exportar las figuras.
+12. Reproducir las simulaciones y el controlador en Python.
+13. Comparar las respuestas computacionales y analizar las diferencias.
+14. Integrar el desarrollo matemático y la bitácora del proyecto.
+15. Elaborar el ensayo gráfico y organizar las evidencias.
+16. Documentar el procedimiento y los resultados en el repositorio de GitHub.
 
 ### Entregables del proyecto
 
 | Entregable | Evidencia |
 |---|---|
 | Investigación fisiológica | Descripción del sistema respiratorio y EPOC por bronquitis crónica |
-| Analogía eléctrica | Correspondencia entre componentes eléctricos y mecánica respiratoria |
+| Analogía eléctrica | Correspondencia entre las variables fisiológicas y los componentes del circuito |
 | Circuito equivalente | Modelo RLC de tercer orden |
 | Análisis matemático | `analisismath.pdf` |
 | Bitácora | `Proyecto 00 Bitacora.pdf` |
-| Ensayo gráfico | Documento de integración visual del proyecto |
+| Ensayo gráfico | `Ensayo grafico.pdf` |
 | Funciones de transferencia | Modelos del control y del caso |
-| Análisis de estabilidad | Cálculo e interpretación de polos y error estacionario |
-| Simulink y Simscape | Archivo `sistema.slx` |
-| Sintonización PID | Imagen `PID.jpeg` y ganancias del controlador |
-| MATLAB | Cuaderno computacional y resultados en PDF |
-| Python | Código fuente y resultados en PDF |
-| BioRender | Imagen `BioRender_proyecto.jpeg` |
-| Verificación cruzada | Comparación entre MATLAB/Simulink y Python |
-| Documentación | `README.md` y archivos complementarios |
+| Análisis de estabilidad | Polos, estabilidad y error estacionario |
+| Simulink y Simscape | `sistema.slx` |
+| Sintonización PID | Ganancias del controlador y evidencia `PID.jpeg` |
+| MATLAB | Cuaderno `.mlx`, exportación `.pdf` y figura comparativa |
+| Python | Código `.py` y figura comparativa en PDF |
+| BioRender | `BioRender_proyecto.jpeg` |
+| Verificación cruzada | Comparación de los resultados de MATLAB y Python |
+| Documentación | `README.md` y licencia del repositorio |
 
 ### Criterios de reproducibilidad
 
-Para reproducir los resultados deben conservarse los parámetros eléctricos, las funciones de transferencia, la señal de entrada y las condiciones iniciales utilizadas durante las simulaciones.
+La reproducción del proyecto requiere conservar las funciones de transferencia, los parámetros eléctricos, las condiciones iniciales y las características del pulso rectangular utilizado.
 
-Las respuestas obtenidas en MATLAB/Simulink y Python pueden compararse mediante sus amplitudes, tiempos de respuesta, sobreimpulso y recuperación posterior al estímulo.
+Los resultados de MATLAB/Simulink y Python se comparan mediante las amplitudes, tiempos de respuesta, comportamiento transitorio y recuperación posterior al estímulo.
 
-La comparación cuantitativa del sistema controlado requiere emplear el mismo coeficiente de filtrado derivativo en ambas implementaciones, debido a que este parámetro modifica la respuesta dinámica del PID.
+Para comparar cuantitativamente los sistemas con controlador es necesario considerar la diferencia entre el coeficiente de filtrado derivativo utilizado en Python y el mostrado por PID Tuner.
 
-La documentación del proyecto permite identificar las decisiones de modelado, los procedimientos matemáticos y las herramientas utilizadas para desarrollar las simulaciones.
+El análisis matemático, la bitácora y el ensayo gráfico complementan la documentación del proyecto y permiten consultar los fundamentos, el desarrollo y la interpretación de los resultados.
 
 [Volver al contenido](#contenido)
 
@@ -1343,14 +1368,16 @@ La documentación del proyecto permite identificar las decisiones de modelado, l
 
 [6] Valle Trujillo, P. A. (2026). *Modelado de Sistemas Fisiológicos*. Tecnológico Nacional de México / Instituto Tecnológico de Tijuana. https://github.com/DrPaulValle/MSF-IBF1020
 
+[Volver al contenido](#contenido)
+
 ---
 
 ## Uso académico
 
-Este repositorio documenta el **proyecto final: Modelado y control del sistema respiratorio — EPOC por bronquitis crónica**, desarrollado para la asignatura Modelado de Sistemas Fisiológicos del programa de Ingeniería Biomédica.
+Este repositorio documenta el **proyecto final de Modelado y Control del Sistema Respiratorio: EPOC por Bronquitis Crónica**, desarrollado para la asignatura Modelado de Sistemas Fisiológicos del programa de Ingeniería Biomédica.
 
-Su finalidad es integrar conocimientos de fisiología respiratoria, circuitos eléctricos, ecuaciones diferenciales, funciones de transferencia, análisis de estabilidad, simulación computacional y diseño de controladores PID.
+Su finalidad es integrar los conocimientos de fisiología respiratoria, circuitos eléctricos, ecuaciones diferenciales, funciones de transferencia, análisis de estabilidad, simulación computacional y diseño de controladores clásicos.
 
-La comparación entre el control y el caso permite analizar cómo las modificaciones de la resistencia al flujo aéreo y la inertancia respiratoria influyen sobre el comportamiento dinámico del sistema.
+La comparación entre las condiciones control y caso permite analizar cómo las modificaciones en la resistencia al flujo aéreo y la inertancia respiratoria influyen sobre la respuesta dinámica del sistema. La incorporación del controlador PID permite estudiar el efecto de la retroalimentación negativa sobre la respuesta del modelo alterado.
 
-Los resultados tienen fines exclusivamente académicos. El circuito constituye una representación fenomenológica simplificada y no debe interpretarse como un modelo clínico validado ni como una estrategia de tratamiento para pacientes con EPOC.
+Los resultados tienen propósitos exclusivamente académicos. La representación eléctrica constituye una aproximación fenomenológica simplificada y no debe interpretarse como un modelo clínico validado ni como una estrategia terapéutica para pacientes con EPOC.
