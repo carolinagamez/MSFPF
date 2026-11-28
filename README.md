@@ -1232,7 +1232,7 @@ El repositorio contiene los archivos correspondientes al modelado matemático, l
 ├── Control y caso_python.pdf
 ├── BioRender_proyecto.jpeg
 ├── PID.jpeg
-├── analisismath.pdf
+├── Análisis.pdf
 ├── Proyecto 00 Bitacora.pdf
 └── Ensayo grafico.pdf
 ```
@@ -1251,7 +1251,7 @@ El repositorio contiene los archivos correspondientes al modelado matemático, l
 | `Control y caso_python.pdf` | Respuestas obtenidas mediante Python |
 | `BioRender_proyecto.jpeg` | Representación fisiológica del sistema respiratorio |
 | `PID.jpeg` | Evidencia de sintonización del controlador |
-| `analisismath.pdf` | Desarrollo y análisis matemático |
+| `Análisis.pdf` | Desarrollo y análisis matemático |
 | `Proyecto 00 Bitacora.pdf` | Registro del desarrollo del proyecto |
 | `Ensayo grafico.pdf` | Ensayo gráfico del proyecto final |
 
