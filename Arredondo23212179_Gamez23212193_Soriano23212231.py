@@ -1,11 +1,12 @@
+
 """
-Práctica: Sistema respiratorio y EPOC por bronquitis crónica
+Proyecto Final: Sistema respiratorio y EPOC por bronquitis crónica
 
 Departamento de Ingeniería Eléctrica y Electrónica, Ingeniería Biomédica
 Tecnológico Nacional de México [TecNM - Tijuana]
 Blvd. Alberto Limón Padilla s/n, C.P. 22454, Tijuana, B.C., México
 
-Alumnas: 
+Alumnas:
     Nicole Arredondo Arévalo
         Número de control: 23212179
         Correo institucional: l23212179@tectijuana.edu.mx
@@ -19,6 +20,7 @@ Alumnas:
 Asignatura: Modelado de Sistemas Fisiológicos
 Docente: Dr. Paul Antonio Valle Trujillo; paul.valle@tectijuana.edu.mx
 """
+
 import numpy as np
 import math as m
 import matplotlib.pyplot as plt
@@ -28,16 +30,13 @@ import pandas as pd
 
 # Datos de la simulación
 x0,t0,tend,dt,w,h = 0,0,10,1E-3,7,3.5
-N_muestras = round((tend-t0)/dt)+1 # Número de muestras
-t = np.linspace(t0,tend,N_muestras) # Vector de tiempo
+N_muestras = round((tend-t0)/dt)+1 
+t = np.linspace(t0,tend,N_muestras) 
 
 # Señal cuadrada
-u2 = np.zeros(N_muestras); u2[round(1/dt):round(2/dt)] = 1
-u = u2[:, np.newaxis]
+u = np.zeros(N_muestras); u[round(1/dt):round(2/dt)] = 1
 
-signals = ["Control y caso"] # Nombre de la señal
-
-# Función de transferencia de control: (0.25s^2 + s + 1) / (0.05s^3 + 0.35s^2 + s + 1)
+# Función de transferencia de control
 numControl = [0.25, 1.0, 1.0]
 denControl = [0.05, 0.35, 1.0, 1.0]
 sysControl = ctrl.tf(numControl, denControl)
@@ -45,7 +44,7 @@ polosControl = np.roots(denControl)
 print(f"Función de transferencia del control: {sysControl}")
 print(f"Polos del sistema control: {', '.join([f'L{idx+1} = {p:.3e}' for idx, p in enumerate(polosControl)])}\n")
 
-# Función de transferencia de caso: (4s^2 + 4s + 1) / (3s^3 + 5.5s^2 + 4s + 1)
+# Función de transferencia de caso
 numCaso = [4.0, 4.0, 1.0]
 denCaso = [3.0, 5.5, 4.0, 1.0]
 sysCaso = ctrl.tf(numCaso, denCaso)
@@ -60,22 +59,27 @@ print(f"Error estacionario del control: {essControl:.6f}")
 print(f"Error estacionario del caso: {essCaso:.6f}")
 print(f"Diferencia final entre control y caso: {essCaso - essControl:.6f}\n")
 
-# Controlador PID con filtro derivativo (coeficiente de filtro N_filtro) para evitar picos en flancos
-def controlador_pid(kP, kI, kD, sys, N_filtro=50.0):
-    numPID = [kP + kD * N_filtro, kI + kP * N_filtro, kI * N_filtro]
-    denPID = [1.0, N_filtro, 0.0]
-    PID = ctrl.tf(numPID, denPID)
-    sysPID = ctrl.feedback(ctrl.series(PID, sys), 1, sign=-1)
-    return sysPID
+# Componentes del Controlador PID
+kP,kI,kD = 958.373770,226785.159192,0.135853
+Cr = 1E-6
+Re = 1/(Cr*kI)
+Rr = kP*Re
+Ce = kD/Rr
+numPID = [Re*Rr*Ce*Cr, Re*Ce+Rr*Cr, 1]
+denPID = [Re*Cr, 0]
+PID = ctrl.tf(numPID,denPID)
 
-kP = 958.373770
-kI = 226785.159192
-kD = 0.135853
+print(f"El valor de la capacitancia Cr es de {Cr} Faradios.\n")
+print(f"El valor de la Resistencia Re es de {Re} Ohms.\n")
+print(f"El valor de la Resistencia Rr es de {Rr} Ohms.\n")
+print(f"El valor de la capacitancia Ce es de {Ce} Faradios.\n")
+print(f"Función de transferencia del controlador PID: {PID}\n")
 
-casoPID = controlador_pid(kP, kI, kD, sysCaso, N_filtro=50.0)
-print(f"Función de transferencia del sistema respiratorio en lazo cerrado (PID): {casoPID}\n")
+# Sistema de Control en Lazo Cerrado
+casoPID = ctrl.feedback(ctrl.series(PID,sysCaso),1,sign=-1)
+print(f"Función de transferencia del sistema respiratorio en lazo cerrado: {casoPID}\n")
 
-# Funciones del sistema en lazo abierto y cerrado
+# Respuesta del sistema en lazo abierto y cerrado
 def openloop(t,sys,entrada):
     _,PAu = ctrl.forced_response(sys,t,entrada,x0)
     return PAu
@@ -84,33 +88,30 @@ def closedloop(t,sysPID,entrada):
     _,PIDu = ctrl.forced_response(sysPID,t,entrada,x0)
     return PIDu
 
+# Respuestas: Simulación numérica
+Fsx = openloop(t,sysControl,u)
+Fsy = openloop(t,sysCaso,u)
+PIDu = closedloop(t,casoPID,Fsx)
+
 # Colores
-clr1 = np.array([43, 71, 137])/255; #azul
-clr2 = np.array([16, 177, 131])/255; #verde oscuro
-clr3 = np.array([160, 203, 117])/255; #verde claro
-clr4 = np.array([227, 109, 155])/255; #rosa
-
-# Respuestas: Simulación numérica (1 gráfica: cuadrada)
-for i in range(0,1):
-    Fsx = openloop(t,sysControl,u[:,i])
-    Fsy = openloop(t,sysCaso,u[:,i])
-    PIDu = closedloop(t,casoPID,u[:,i])
-
-    fg = plt.figure(i+1)
-    fg.set_size_inches(w,h)
-    plt.rcParams['font.size'] = 11
-    plt.rcParams['font.family'] = 'serif'
-    plt.rcParams['font.serif'] = 'Times New Roman'
-
-    plt.plot(t,u[:,i],'-',linewidth=0.7,color=clr1,label='Ve(t): Entrada')
-    plt.plot(t,Fsx,'-',linewidth=1,color=clr4,label='Vs(t): Control')
-    plt.plot(t,Fsy,'-',linewidth=1,color=clr2,label='Vs(t): Caso')
-    plt.plot(t,PIDu,'--',linewidth=1,color=clr3,label='PID(t)')
-
-    plt.xlim(0,10); plt.xticks(np.arange(0,11,1))
-    plt.ylim(-0.2,1.2); plt.yticks(np.arange(-0.2,1.3,0.2))
-    plt.xlabel('t [s]')
-    plt.ylabel('Vs(t) [V]')
-    plt.legend(bbox_to_anchor=(0.5,-0.25),loc='center',ncol=4,frameon=False)
-    fg.savefig(signals[i]+'_python.pdf',bbox_inches='tight')
-    plt.show()
+clr1 = np.array([43, 71, 137])/255; 
+clr2 = np.array([16, 177, 131])/255; 
+clr3 = np.array([160, 203, 117])/255; 
+clr4 = np.array([227, 109, 155])/255; 
+# Gráfica
+fg = plt.figure(1)
+fg.set_size_inches(w,h)
+plt.rcParams['font.size'] = 11
+plt.rcParams['font.family'] = 'serif'
+plt.rcParams['font.serif'] = 'Times New Roman'
+plt.plot(t,u,'-',linewidth=0.7,color=clr1,label='Ve(t): Entrada')
+plt.plot(t,Fsx,'-',linewidth=1,color=clr4,label='Vs(t): Control')
+plt.plot(t,Fsy,'-',linewidth=1,color=clr2,label='Vs(t): Caso')
+plt.plot(t,PIDu,'--',linewidth=1,color=clr3,label='PID(t)')
+plt.xlim(0,10); plt.xticks(np.arange(0,11,1))
+plt.ylim(-0.2,1.2); plt.yticks(np.arange(-0.2,1.3,0.2))
+plt.xlabel('t [s]')
+plt.ylabel('Vs(t) [V]')
+plt.legend(bbox_to_anchor=(0.5,-0.25),loc='center',ncol=4,frameon=False)
+fg.savefig('Control y caso_python.pdf',bbox_inches='tight')
+plt.show()
