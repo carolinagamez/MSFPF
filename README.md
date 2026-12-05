@@ -713,6 +713,12 @@ El controlador recibe el error entre la señal de referencia y la salida del cas
 e(t)=r(t)-V_{s,\mathrm{PID}}(t)
 ```
 
+En esta implementación, la respuesta del control se utiliza como señal de referencia:
+
+```math
+r(t)=V_{s,\mathrm{control}}(t)
+```
+
 La ley de control PID ideal se expresa como:
 
 ```math
@@ -725,14 +731,6 @@ En el dominio de Laplace:
 K(s)=K_P+\frac{K_I}{s}+K_Ds
 ```
 
-Para limitar la amplificación de componentes de alta frecuencia se utiliza una acción derivativa filtrada:
-
-```math
-\boxed{
-K(s)=K_P+\frac{K_I}{s}+\frac{K_DN_fs}{s+N_f}
-}
-```
-
 La función de transferencia del sistema con retroalimentación negativa unitaria es:
 
 ```math
@@ -742,7 +740,7 @@ T(s)=\frac{K(s)G_{\mathrm{caso}}(s)}
 }
 ```
 
-En esta implementación, la referencia corresponde al pulso rectangular aplicado al sistema. La respuesta del control se utiliza como señal de comparación para evaluar las diferencias dinámicas entre ambas condiciones.
+En esta implementación, el pulso rectangular se aplica a los modelos del control y del caso en lazo abierto. La respuesta obtenida del control se utiliza como referencia para el sistema con PID, permitiendo evaluar las diferencias dinámicas entre ambas condiciones.
 
 ### 2. Sintonización del controlador
 
@@ -758,32 +756,72 @@ Los parámetros obtenidos fueron:
 
 La evidencia de sintonización se encuentra documentada en el archivo `PID.jpeg`, que contiene la configuración del controlador y los indicadores de desempeño obtenidos mediante PID Tuner.
 
-La configuración de MATLAB presenta un coeficiente de filtrado derivativo aproximado de $N_f=4885.731$, mientras que en Python se emplea $N_f=50$. Esta diferencia debe considerarse al comparar cuantitativamente las respuestas de ambos modelos controlados.
+Para la reproducción en Python, estas ganancias se utilizan para calcular los valores de los componentes resistivos y capacitivos del controlador.
 
 ### 3. Función de transferencia del PID en Python
 
-Para la reproducción computacional se utiliza:
+Para la reproducción computacional se utilizan las relaciones entre las ganancias del controlador y sus componentes eléctricos:
 
 ```math
-K(s)=958.373770+
-\frac{226785.159192}{s}+
-\frac{0.135853(50)s}{s+50}
+K_P=\frac{R_r}{R_e},\qquad
+K_I=\frac{1}{R_eC_r},\qquad
+K_D=R_rC_e
 ```
 
-Al desarrollar y agrupar términos:
+Considerando una capacitancia de referencia:
+
+```math
+C_r=1\times10^{-6}\ \mathrm{F}
+```
+
+Los demás componentes se calculan mediante:
+
+```math
+R_e=\frac{1}{C_rK_I},\qquad
+R_r=K_PR_e,\qquad
+C_e=\frac{K_D}{R_r}
+```
+
+Los valores calculados son:
+
+| Componente | Valor |
+|---|---:|
+| $C_r$ | $1\ \mu\mathrm{F}$ |
+| $R_e$ | $4.4095\ \Omega$ |
+| $R_r$ | $4225.9104\ \Omega$ |
+| $C_e$ | $32.1476\ \mu\mathrm{F}$ |
+
+La función de transferencia utilizada en Python se expresa como:
 
 ```math
 \boxed{
 K(s)=
 \frac{
-965.166420s^2+
-274703.847692s+
-11339257.959600
+R_eR_rC_eC_rs^2+(R_eC_e+R_rC_r)s+1
 }{
-s^2+50s
+R_eC_rs
 }
 }
 ```
+
+Al desarrollar y agrupar términos:
+
+```math
+K(s)=R_rC_es+
+\left(\frac{C_e}{C_r}+\frac{R_r}{R_e}\right)+
+\frac{1}{R_eC_rs}
+```
+
+Sustituyendo los componentes calculados:
+
+```math
+\boxed{
+K(s)=0.135853s+990.521399+
+\frac{226785.159192}{s}
+}
+```
+
+La ganancia proporcional efectiva de esta representación es $990.521399$, debido a la contribución adicional del término $C_e/C_r$ en la función de transferencia implementada.
 
 La planta correspondiente al caso está representada por:
 
@@ -793,11 +831,11 @@ G_{\mathrm{caso}}(s)=
 {3s^3+5.5s^2+4s+1}
 ```
 
-El controlador permite aumentar la rapidez de seguimiento de la señal aplicada, modificando la dinámica del modelo alterado mediante retroalimentación negativa.
+El controlador permite aumentar la rapidez de seguimiento de la respuesta de referencia, modificando la dinámica del modelo alterado mediante retroalimentación negativa.
 
 ### 4. Interpretación del control
 
-La acción proporcional responde al error instantáneo, la integral acumula el error para mejorar el seguimiento sostenido y la derivativa filtrada actúa sobre las variaciones rápidas de la señal.
+La acción proporcional responde al error instantáneo, la integral acumula el error para mejorar el seguimiento sostenido y la derivativa actúa sobre las variaciones rápidas de la señal.
 
 El diseño permite comparar el comportamiento del caso sin controlador y con controlador, identificando los cambios en el tiempo de respuesta, el sobreimpulso y la recuperación posterior al estímulo.
 
@@ -834,62 +872,62 @@ Los polos se calculan mediante `np.roots`, mientras que la ganancia estática se
 
 ### 2. Implementación del controlador
 
-El programa define una función para construir el controlador PID filtrado y conectar la planta mediante retroalimentación negativa:
+El programa calcula los componentes del controlador PID a partir de las ganancias obtenidas durante la sintonización:
 
 ```python
-def controlador_pid(kP, kI, kD, sys, N_filtro=50.0):
-    numPID = [
-        kP + kD * N_filtro,
-        kI + kP * N_filtro,
-        kI * N_filtro
-    ]
+# Componentes del Controlador PID
+kP,kI,kD = 958.373770,226785.159192,0.135853
 
-    denPID = [1.0, N_filtro, 0.0]
-
-    PID = ctrl.tf(numPID, denPID)
-
-    sysPID = ctrl.feedback(
-        ctrl.series(PID, sys),
-        1,
-        sign=-1
-    )
-
-    return sysPID
+Cr = 1E-6
+Re = 1/(Cr*kI)
+Rr = kP*Re
+Ce = kD/Rr
 ```
 
-Las ganancias utilizadas son:
+Posteriormente, se construye la función de transferencia del controlador a partir de las resistencias y capacitancias calculadas:
 
 ```python
-kP = 958.373770
-kI = 226785.159192
-kD = 0.135853
+numPID = [Re*Rr*Ce*Cr, Re*Ce+Rr*Cr, 1]
+denPID = [Re*Cr, 0]
 
-casoPID = controlador_pid(
-    kP, kI, kD, sysCaso, N_filtro=50.0
+PID = ctrl.tf(numPID,denPID)
+```
+
+El sistema en lazo cerrado se obtiene conectando el controlador en serie con la planta del caso y aplicando retroalimentación negativa:
+
+```python
+casoPID = ctrl.feedback(
+    ctrl.series(PID,sysCaso),
+    1,
+    sign=-1
 )
 ```
+
+Esta implementación permite representar el controlador mediante sus componentes eléctricos y analizar la respuesta del caso con retroalimentación.
 
 ### 3. Simulación de las respuestas
 
 El programa utiliza `forced_response` para obtener las respuestas ante el pulso rectangular.
 
 ```python
-def openloop(t, sys, entrada):
-    _, PAu = ctrl.forced_response(sys, t, entrada, x0)
+def openloop(t,sys,entrada):
+    _,PAu = ctrl.forced_response(sys,t,entrada,x0)
     return PAu
 
-def closedloop(t, sysPID, entrada):
-    _, PIDu = ctrl.forced_response(sysPID, t, entrada, x0)
+def closedloop(t,sysPID,entrada):
+    _,PIDu = ctrl.forced_response(sysPID,t,entrada,x0)
     return PIDu
 ```
 
 Las señales se calculan mediante:
 
 ```python
-Fsx = openloop(t, sysControl, u[:,0])
-Fsy = openloop(t, sysCaso, u[:,0])
-PIDu = closedloop(t, casoPID, u[:,0])
+Fsx = openloop(t,sysControl,u)
+Fsy = openloop(t,sysCaso,u)
+PIDu = closedloop(t,casoPID,Fsx)
 ```
+
+La respuesta del control (`Fsx`) se utiliza como referencia del sistema con PID, mientras que el control y el caso en lazo abierto reciben directamente la entrada rectangular.
 
 La simulación utiliza un intervalo de $0$ a $10\ \mathrm{s}$ y una discretización de $10^{-3}\ \mathrm{s}$.
 
@@ -908,7 +946,7 @@ La figura se exporta mediante:
 
 ```python
 fg.savefig(
-    signals[i]+'_python.pdf',
+    'Control y caso_python.pdf',
     bbox_inches='tight'
 )
 ```
@@ -958,16 +996,29 @@ El sistema con controlador PID se implementa mediante un bloque de control conec
 Su funcionamiento se expresa mediante:
 
 ```math
-e(t)=r(t)-V_{s,\mathrm{PID}}(t)
+e(t)=V_{s,\mathrm{control}}(t)-V_{s,\mathrm{PID}}(t)
 ```
 
 ```math
 u_c(t)=K_Pe(t)+K_I\int_0^t e(\tau)\,d\tau+K_D\frac{de(t)}{dt}
 ```
 
-En la implementación computacional, el bloque PID utiliza la configuración de sintonización establecida en MATLAB/Simulink.
+Para la reproducción en Python, la función de transferencia del controlador se construye mediante los componentes $R_e$, $R_r$, $C_e$ y $C_r$, calculados a partir de las ganancias obtenidas durante la sintonización.
 
-La evidencia de los parámetros seleccionados se conserva en `PID.jpeg`.
+La representación utilizada es:
+
+```math
+K(s)=
+\frac{
+R_eR_rC_eC_rs^2+(R_eC_e+R_rC_r)s+1
+}{
+R_eC_rs
+}
+```
+
+La respuesta del control constituye la referencia del sistema en lazo cerrado, permitiendo evaluar el comportamiento de la condición alterada respecto al individuo sano.
+
+La evidencia de los parámetros seleccionados durante la sintonización se conserva en `PID.jpeg`.
 
 ### 4. Verificación del comportamiento
 
@@ -1053,13 +1104,21 @@ Este resultado corresponde a una entrada escalón sostenida. Para el pulso recta
 
 ### 4. Respuesta del sistema con PID
 
-La incorporación del controlador PID modifica la dinámica del caso y aumenta la rapidez de seguimiento de la señal de entrada.
+La incorporación del controlador PID modifica la dinámica del caso y permite seguir la respuesta del control como señal de referencia.
+
+El error de seguimiento se define mediante:
+
+```math
+e(t)=V_{s,\mathrm{control}}(t)-V_{s,\mathrm{PID}}(t)
+```
+
+El controlador se obtiene a partir de las ganancias sintonizadas y de los componentes resistivos y capacitivos calculados en Python.
 
 En la simulación de MATLAB se observa una respuesta controlada más rápida que la del caso en lazo abierto, acompañada de un sobreimpulso durante el inicio del estímulo.
 
 Después de finalizar el pulso, la respuesta del sistema controlado presenta un transitorio amortiguado antes de regresar al nivel basal.
 
-El controlador reduce el tiempo de respuesta, aunque introduce diferencias transitorias respecto a las señales del control y del caso sin retroalimentación.
+El controlador modifica el tiempo de respuesta y permite comparar la señal tratada con la respuesta del individuo sano, aunque pueden presentarse diferencias transitorias durante los cambios abruptos del estímulo.
 
 ### 5. Resultados de MATLAB y Python
 
@@ -1068,7 +1127,7 @@ Los resultados del proyecto se documentan mediante los archivos:
 | Plataforma | Archivo | Contenido |
 |---|---|---|
 | MATLAB/Simulink | `Control y caso_matlab.pdf` | Entrada, control, caso y sistema con PID |
-| Python | `Control y caso_python.pdf` | Reproducción de las respuestas mediante funciones de transferencia |
+| Python | `Control y caso_python.pdf` | Reproducción de las respuestas mediante funciones de transferencia y PID calculado con componentes eléctricos |
 
 Ambas implementaciones permiten observar las diferencias entre las condiciones y evaluar la influencia del controlador sobre el comportamiento transitorio.
 
@@ -1080,16 +1139,19 @@ Ambas implementaciones permiten observar las diferencias entre las condiciones y
 | Intervalo | $0$ a $10\ \mathrm{s}$ | $0$ a $10\ \mathrm{s}$ |
 | Modelo de control | Misma función de transferencia | Misma función de transferencia |
 | Modelo del caso | Misma función de transferencia | Misma función de transferencia |
-| Controlador | PID sintonizado en Simulink | PID con filtro $N_f=50$ |
+| Controlador | PID sintonizado en Simulink | PID calculado mediante componentes eléctricos |
+| Referencia de seguimiento | Respuesta del control | Respuesta del control |
 | Resultado | Figura PDF vectorial | Figura PDF |
 
-Las respuestas en lazo abierto se fundamentan en los mismos modelos matemáticos. Para obtener una comparación cuantitativa exacta de las respuestas en lazo cerrado, es necesario considerar que el filtro derivativo utilizado en Python es diferente del mostrado por PID Tuner.
+Las respuestas en lazo abierto se fundamentan en los mismos modelos matemáticos. Para obtener una comparación cuantitativa exacta de las respuestas en lazo cerrado es necesario considerar las ganancias efectivas y la estructura del controlador utilizada en cada plataforma.
 
 ### 7. Discusión de resultados
 
 Los resultados muestran que el incremento de la resistencia y la inertancia modifica la dinámica del modelo respiratorio sin alterar su ganancia estática.
 
-La condición asociada con EPOC presenta una respuesta más lenta y una recuperación prolongada, mientras que el controlador PID permite aumentar la rapidez de seguimiento de la señal aplicada.
+La condición asociada con EPOC presenta una respuesta más lenta y una recuperación prolongada, mientras que el controlador PID permite aumentar la rapidez de seguimiento respecto a la respuesta de referencia del individuo sano.
+
+La implementación del controlador mediante componentes resistivos y capacitivos permite relacionar las ganancias obtenidas durante la sintonización con una función de transferencia utilizada en la simulación numérica.
 
 La comparación entre las funciones de transferencia, las simulaciones de MATLAB y la reproducción en Python permite verificar la consistencia general del modelo y analizar sus características dinámicas.
 
